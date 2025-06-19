@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Recuperação</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Basic styling and theme setup */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Custom transition for smooth theme changes */
+        .theme-transition {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+        
+        /* Custom styles for input number spinners */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+          -webkit-appearance: none; 
+          margin: 0; 
+        }
+        input[type=number] {
+          -moz-appearance: textfield;
+        }
+
+        /* Styling for the result area animation */
+        #result-container {
+            transition: all 0.4s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+        }
+        #result-container.show {
+            max-height: 500px; /* Large enough to not clip content */
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 dark:bg-gray-900 theme-transition">
+
+    <div class="min-h-screen flex flex-col items-center justify-center p-4">
+        
+        <!-- Theme Toggle Button -->
+        <div class="absolute top-4 right-4">
+            <button id="theme-toggle" class="p-2 rounded-full text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 theme-transition">
+                <svg id="theme-icon-light" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                <svg id="theme-icon-dark" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+            </button>
+        </div>
+
+        <main class="w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6 md:p-8 theme-transition">
+            <div class="text-center">
+                <h1 class="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white">Calculadora de Recuperação</h1>
+                <p class="mt-2 text-slate-600 dark:text-slate-400">Calcule sua nota final e veja se você passou!</p>
+            </div>
+
+            <form id="calc-form" class="mt-8 space-y-6">
+                <div>
+                    <label for="ms-grade" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Média do Semestre (MS)</label>
+                    <div class="mt-1">
+                        <input type="number" id="ms-grade" name="ms-grade" placeholder="Ex: 3.5" step="0.1" min="0" max="10" required
+                               class="w-full px-4 py-3 bg-slate-50 dark:bg-gray-700 border border-slate-300 dark:border-gray-600 rounded-lg text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none theme-transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="mr-grade" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Nota da Recuperação (MR)</label>
+                    <div class="mt-1">
+                        <input type="number" id="mr-grade" name="mr-grade" placeholder="Ex: 7.0" step="0.1" min="0" max="10" required
+                               class="w-full px-4 py-3 bg-slate-50 dark:bg-gray-700 border border-slate-300 dark:border-gray-600 rounded-lg text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none theme-transition">
+                    </div>
+                </div>
+
+                <!-- Error Message Area -->
+                <div id="error-message" class="hidden p-3 text-sm text-red-700 bg-red-100 rounded-lg dark:bg-gray-800 dark:text-red-400" role="alert">
+                    <span class="font-medium">Erro:</span> Por favor, insira valores válidos entre 0 e 10 nos dois campos.
+                </div>
+
+                <div>
+                    <button type="submit"
+                            class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-base font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800 transition-colors">
+                        Calcular Nota Final
+                    </button>
+                </div>
+            </form>
+            
+            <!-- Result Area -->
+            <div id="result-container" class="mt-8 text-center">
+                <div id="result-box" class="p-6 rounded-lg theme-transition">
+                    <p class="text-sm font-medium uppercase tracking-wider text-opacity-80" id="result-status-text">Status</p>
+                    <p class="text-5xl font-bold mt-2" id="final-grade-text">5.00</p>
+                    <p class="text-sm mt-3 text-opacity-90" id="calculation-rule-text">Explicação do cálculo</p>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Rules Explanation Section -->
+        <div class="w-full max-w-md mt-6">
+            <details class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-1 theme-transition">
+                <summary class="p-4 cursor-pointer font-medium text-slate-800 dark:text-slate-200 list-none flex justify-between items-center">
+                    Entenda as regras do cálculo
+                    <svg class="w-5 h-5 text-slate-500 dark:text-slate-400 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <div class="px-4 pb-4 border-t border-slate-200 dark:border-gray-700">
+                    <ul class="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-400">
+                        <li><strong class="text-slate-800 dark:text-slate-200">Se a nota da recuperação (MR) for menor que 5:</strong><br>Sua nota final (MF) será igual à média do semestre (MS). A recuperação não tem efeito.</li>
+                        <li><strong class="text-slate-800 dark:text-slate-200">Se MR for entre 5 e (10 - MS):</strong><br>Sua nota final (MF) será 5. Você passa com a nota mínima.</li>
+                        <li><strong class="text-slate-800 dark:text-slate-200">Se MR for maior que (10 - MS):</strong><br>Sua nota final (MF) será a média aritmética: (MS + MR) / 2.</li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+
+        <!-- Credits Footer -->
+        <footer class="w-full max-w-md mt-8 pb-4 text-center">
+             <p class="text-sm text-slate-500 dark:text-slate-400">Desenvolvido por 
+                <a href="https://github.com/kauanyuri" target="_blank" rel="noopener noreferrer" class="font-medium text-indigo-600 dark:text-indigo-400 hover:underline">
+                    Kauan Yuri BECD 025
+                </a>
+             </p>
+        </footer>
+        
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- DOM Element References ---
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeIconLight = document.getElementById('theme-icon-light');
+            const themeIconDark = document.getElementById('theme-icon-dark');
+            const calcForm = document.getElementById('calc-form');
+            const msGradeInput = document.getElementById('ms-grade');
+            const mrGradeInput = document.getElementById('mr-grade');
+            const errorMessageDiv = document.getElementById('error-message');
+            const resultContainer = document.getElementById('result-container');
+            const resultBox = document.getElementById('result-box');
+            const resultStatusText = document.getElementById('result-status-text');
+            const finalGradeText = document.getElementById('final-grade-text');
+            const calculationRuleText = document.getElementById('calculation-rule-text');
+
+            // --- Theme Switcher Logic ---
+            const applyTheme = (theme) => {
+                if (theme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    themeIconLight.classList.remove('hidden');
+                    themeIconDark.classList.add('hidden');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    themeIconLight.classList.add('hidden');
+                    themeIconDark.classList.remove('hidden');
+                }
+            };
+            
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+            applyTheme(initialTheme);
+
+            themeToggleBtn.addEventListener('click', () => {
+                const currentTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                localStorage.setItem('theme', newTheme);
+                applyTheme(newTheme);
+            });
+            
+            // --- Accordion Arrow Rotation ---
+            const detailsElement = document.querySelector('details');
+            detailsElement.addEventListener('toggle', () => {
+                const summaryArrow = detailsElement.querySelector('svg');
+                summaryArrow.style.transform = detailsElement.open ? 'rotate(180deg)' : 'rotate(0deg)';
+            });
+
+            // --- Calculation Logic ---
+            calcForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const msValue = msGradeInput.value;
+                const mrValue = mrGradeInput.value;
+
+                // Validate that inputs are not empty and are numbers between 0 and 10
+                if (msValue === '' || mrValue === '' || isNaN(parseFloat(msValue)) || isNaN(parseFloat(mrValue)) || parseFloat(msValue) < 0 || parseFloat(msValue) > 10 || parseFloat(mrValue) < 0 || parseFloat(mrValue) > 10) {
+                    errorMessageDiv.classList.remove('hidden'); // Show error
+                    resultContainer.classList.remove('show'); // Hide previous result
+                    return;
+                }
+                
+                errorMessageDiv.classList.add('hidden'); // Hide error if validation passes
+
+                const ms = parseFloat(msValue);
+                const mr = parseFloat(mrValue);
+
+                let mf = 0;
+                let ruleText = '';
+                const threshold = 10 - ms;
+
+                if (mr < 5) {
+                    mf = ms;
+                    ruleText = "Sua nota da recuperação foi menor que 5, então sua Média Final é a Média do Semestre.";
+                } else if (mr >= 5 && mr <= threshold) {
+                    mf = 5;
+                    ruleText = "Sua nota da recuperação foi suficiente para atingir a nota mínima 5 para aprovação.";
+                } else { // mr > threshold
+                    mf = (ms + mr) / 2;
+                    ruleText = "Sua Média Final é o resultado de (Média do Semestre + Nota da Recuperação) ÷ 2.";
+                }
+
+                displayResult(mf, ruleText);
+            });
+
+            // --- Hide error message on input ---
+            const hideErrorOnChange = () => errorMessageDiv.classList.add('hidden');
+            msGradeInput.addEventListener('input', hideErrorOnChange);
+            mrGradeInput.addEventListener('input', hideErrorOnChange);
+
+            // --- Display Result Function ---
+            const displayResult = (finalGrade, rule) => {
+                finalGradeText.textContent = finalGrade.toFixed(2).replace('.', ',');
+                calculationRuleText.textContent = rule;
+                
+                resultBox.classList.remove('bg-green-100', 'text-green-800', 'dark:bg-green-900', 'dark:text-green-200', 'bg-red-100', 'text-red-800', 'dark:bg-red-900', 'dark:text-red-200');
+
+                if (finalGrade >= 5) {
+                    resultStatusText.textContent = "APROVADO";
+                    resultBox.classList.add('bg-green-100', 'text-green-800', 'dark:bg-green-900', 'dark:text-green-200');
+                } else {
+                    resultStatusText.textContent = "REPROVADO";
+                    resultBox.classList.add('bg-red-100', 'text-red-800', 'dark:bg-red-900', 'dark:text-red-200');
+                }
+                
+                resultContainer.classList.add('show');
+            };
+        });
+    </script>
+</body>
+</html>
