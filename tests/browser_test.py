@@ -24,7 +24,7 @@ with sync_playwright() as p:
                 with page.expect_download() as dl:page.locator('#desk-md').click()
                 assert dl.value.suggested_filename=='tese-DEMO.md'
                 page.locator('[data-desk-ticker="PETR4"]').click()
-                assert '41,79' in page.locator('#desk-quotes').inner_text()
+                assert page.evaluate("window.EQUITIES.stocks.PETR4.price.toFixed(2).replace('.',',')") in page.locator('#desk-quotes').inner_text()
                 assert '39,80' in page.locator('.desk-grid').inner_text()
                 assert page.locator('#desk-fcfe-0').input_value()==''
                 assert 'Valuation aguardando premissas' in page.locator('#desk-valuation').inner_text()
@@ -123,8 +123,9 @@ with sync_playwright() as p:
                 page.locator('[data-question="6"]').click();assert '3,5' in page.locator('#results').inner_text() and '2026Q3' in page.locator('#results').inner_text()
                 page.locator('#q').fill('Dívida líquida Vale 3T26');page.locator('#question-form button').click();assert 'ABSTAIN' in page.locator('#results').inner_text()
                 if viewport['width']==1440:page.locator('[data-question="5"]').click();page.screenshot(path=str(R/'reports'/'veritas-quarter-desktop.png'),full_page=True)
-                page.locator('#q').fill('Cotação PETR4');page.locator('#question-form button').click();assert '41,79' in page.locator('#results').inner_text() and '2026-12-01' in page.locator('#results').inner_text()
-                page.locator('#q').fill('Cotação MGLU3');page.locator('#question-form button').click();assert 'ABSTAIN' in page.locator('#results').inner_text()
+                page.locator('#q').fill('Cotação PETR4');page.locator('#question-form button').click();assert page.evaluate("window.EQUITIES.stocks.PETR4.price.toFixed(2).replace('.',',')") in page.locator('#results').inner_text() and page.evaluate("eqISO(window.EQUITIES.stocks.PETR4.date)") in page.locator('#results').inner_text()
+                page.locator('#q').fill('Cotação MGLU3');page.locator('#question-form button').click();assert page.evaluate("eqISO(window.EQUITIES.stocks.MGLU3.date)") in page.locator('#results').inner_text()
+                page.locator('#q').fill('Cotação ZZZZ3');page.locator('#question-form button').click();assert 'ABSTAIN' in page.locator('#results').inner_text()
             if route=='product':
                 assert 'SHIP CANDIDATE' in page.locator('#results').inner_text()
                 page.locator('#scenario').select_option('srm');assert 'INVALID' in page.locator('#results').inner_text()

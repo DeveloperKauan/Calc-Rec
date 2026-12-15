@@ -14,6 +14,25 @@ with sync_playwright() as p:
         page.route('**/*',lambda r:r.fulfill(path=root/'dist/index.html',content_type='text/html; charset=utf-8') if r.request.is_navigation_request() else r.abort())
         page.goto('https://test.invalid/')
         assert page.evaluate('isSecureContext && !!crypto.subtle')
+        assert page.evaluate('eqValid(window.EQUITIES)')
+        assert page.evaluate('Object.keys(eq.stocks).length >= 400')
+        page.fill('#eq-q','Itaú')
+        assert 'ITUB4' in page.inner_text('#eq-results')
+        page.fill('#eq-q','BPAC11')
+        assert page.locator('[data-load]').count()==1
+        page.click('[data-load="BPAC11"]')
+        assert 'BPAC11' in page.inner_text('.eq-id')
+        page.locator('#equity-home details summary').click()
+        page.set_input_files('#eq-file',dict(name='wrong.csv',mimeType='text/csv',buffer=b'ticker;data;preco\nBPAC11;2099-12-31;100'))
+        page.wait_for_selector('#eq-error:not(:empty)')
+        assert page.evaluate('Object.keys(overlay).length')==0
+        stamp=page.evaluate('eqISO(eq.days.at(-1))')
+        page.set_input_files('#eq-file',dict(name='quotes.csv',mimeType='text/csv',buffer=f'ticker;data;preco\nBPAC11;{stamp};70,55'.encode()))
+        page.wait_for_selector('.eq-price:has-text("70,55")')
+        assert page.evaluate("fundamentals('BPAC11').price===70.55")
+        page.locator('#equity-home details summary').click()
+        page.click('#eq-reset')
+        assert page.evaluate("fundamentals('BPAC11').price===eq.stocks.BPAC11.price")
         page.locator('#open-company').click()
         page.fill('#ticker-search','WEG')
         page.keyboard.press('Enter')
@@ -22,6 +41,12 @@ with sync_playwright() as p:
         page.select_option('#peer','PETR4')
         assert page.locator('.comparison').count()==5
         assert page.evaluate("document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth+1")
+        page.select_option('#eq-add','ITUB4')
+        page.select_option('#eq-add','BPAC11')
+        assert page.locator('#eq-peer-chart polyline').count()==4
+        page.click('#eq-peer-chart [data-span="252"]')
+        page.locator('#eq-peer-chart svg').press('ArrowLeft')
+        assert 'BPAC11' in page.inner_text('#eq-peer-chart output')
         page.click('#pin')
         with page.expect_download() as dl: page.click('#company-export')
         assert 'PETR4' in dl.value.suggested_filename
