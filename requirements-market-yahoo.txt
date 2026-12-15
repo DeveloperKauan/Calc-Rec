@@ -1,0 +1,2 @@
+# Optional; use only for personal research when permitted by the data provider.
+yfinance>=0.2.65,<2

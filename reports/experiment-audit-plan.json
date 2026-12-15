@@ -1,0 +1,15 @@
+{
+  "experiment": "synthetic-community-v1",
+  "registered_at": "2026-08-01T00:00:00Z",
+  "enrollment_start": "2026-08-02T00:00:00Z",
+  "enrollment_end": "2026-08-09T00:00:00Z",
+  "followup_hours": 24,
+  "min_units": 6000,
+  "split": 0.5,
+  "alpha": 0.05,
+  "mde": 0.015,
+  "guard": 0.03,
+  "primary_definition": "Synthetic completion of a community onboarding action within 24 hours",
+  "guard_definition": "Synthetic negative onboarding event within 24 hours",
+  "population": "Simulated eligible units only; not real Meu Provao users"
+}

@@ -1,0 +1,37 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.env
+*.xls
+*.xlsx
+*.zip
+data/atlas-import.csv
+data/atlas-import.manifest.json
+data/staged-cvm-account.json
+# Provider data and personal research cache; do not publish without rights.
+data/market-cache.json
+.env.*
+!.env.example
+data/market-cache.sqlite3*
+private-state/
+
+data/factor-cache.json
+
+data/nefin-market-cache.json
+
+# Locally archived primary data and prospective state; do not publish automatically.
+data/nefin-raw/
+data/private-state/
+
+# Private experiment enrollment, outcome exports and reports
+private-bundle.json
+private-audit-report.json
+private-experiments/
+
+dist/
+reports/ui-warm/
+*.sqlite3*
+*.gguf
+*.pem
+*.key

@@ -1,0 +1,12 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),C=require('../src/causal');
+const near=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<t,`${a} != ${b}`);
+test('Correlated pre-period improves precision in fixed demonstration',()=>{let r=C.analysis(C.demo(),{complete:true,minimum:.5});assert.ok(r.variance_reduction>.4&&r.variance_reduction<.7);assert.ok(r.adjusted.low>.5);assert.equal(r.n,2400);assert.ok(r.assignment.pass);assert.ok(r.decision.startsWith('EVIDENCE CANDIDATE'))});
+test('Weak covariate not promised precision improvement',()=>{let r=C.analysis(C.demo(483,2400,'weak'));assert.ok(Math.abs(r.variance_reduction)<.05);assert.ok(r.decision.startsWith('WAIT'))});
+test('Null demonstration does not claim effect',()=>{let r=C.analysis(C.demo(483,2400,'null'),{complete:true,minimum:.5});assert.ok(r.adjusted.low<0&&r.adjusted.high>0);assert.ok(!r.decision.startsWith('EVIDENCE CANDIDATE'))});
+test('SRM blocks even with large observed outcome',()=>{let r=C.analysis(C.demo(483,2400,'imbalance'),{complete:true,minimum:-100});assert.equal(r.assignment.pass,false);assert.ok(r.decision.startsWith('INVALID'))});
+test('Open horizon always blocks effect candidate',()=>{let r=C.analysis(C.demo(),{minimum:-100,complete:false});assert.ok(r.decision.startsWith('WAIT'))});
+test('Centering shift leaves effects and HC3 variance unchanged',()=>{let x=C.demo(483,600),a=C.analysis(x);x.forEach(r=>r.pre+=1000);let b=C.analysis(x);near(a.adjusted.effect,b.adjusted.effect);near(a.adjusted.variance,b.adjusted.variance)});
+test('Outcome units scale effect and SE',()=>{let x=C.demo(483,600),a=C.analysis(x);x.forEach(r=>r.post*=10);let b=C.analysis(x);near(10*a.adjusted.effect,b.adjusted.effect);near(10*a.adjusted.se,b.adjusted.se)});
+test('Duplicates, missing data and constant pre period rejected',()=>{let x=C.demo(483,240);assert.throws(()=>C.analysis([...x,x[0]]),/duplicado/);let y=x.map(r=>({...r,pre:1}));assert.throws(()=>C.analysis(y),/variância/);assert.throws(()=>C.analysis(x.map((r,i)=>({...r,post:i===3?NaN:r.post}))),/inválida/)});
+test('CSV strict schema and roundtrip',()=>{let rows=C.demo(483,200),csv=['id,group,pre,post',...rows.map(r=>[r.id,r.group,r.pre,r.post].join(','))].join('\n');assert.deepEqual(C.fromCSV(csv),rows);assert.throws(()=>C.fromCSV(csv.replace('pre,post','before,after')));assert.throws(()=>C.fromCSV(csv.replace('u00000,A,','u00000,A,,')))});

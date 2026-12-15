@@ -1,0 +1,46 @@
+{
+  "source": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_AMZN_2012-06-21_1.zip",
+  "sha256": "60f646b628ef73edd37aacde208c992c2454a0012c437a191a0d9cf20b84fd10",
+  "events": 57515,
+  "shares": 100,
+  "calibration": "09:30\u201312:00 ET",
+  "evaluation": "13:00\u201316:00 ET, same day",
+  "results": {
+    "ioc_0ms": {
+      "n": 90,
+      "fill": 0.67,
+      "partial": 36,
+      "meanISbps": 2.272092173529108
+    },
+    "ioc_25ms": {
+      "n": 90,
+      "fill": 0.6612222222222223,
+      "partial": 37,
+      "meanISbps": 2.2463915816577855
+    },
+    "ioc_250ms": {
+      "n": 90,
+      "fill": 0.6692222222222223,
+      "partial": 36,
+      "meanISbps": 2.2614153705753246
+    },
+    "join_0ms": {
+      "n": 90,
+      "fill": 0.012777777777777779,
+      "partial": 1,
+      "meanISbps": -0.6538189705800088
+    },
+    "join_25ms": {
+      "n": 90,
+      "fill": 0.012777777777777779,
+      "partial": 1,
+      "meanISbps": -0.6538189705800088
+    },
+    "join_250ms": {
+      "n": 90,
+      "fill": 0.012777777777777779,
+      "partial": 1,
+      "meanISbps": -0.6538189705800088
+    }
+  }
+}

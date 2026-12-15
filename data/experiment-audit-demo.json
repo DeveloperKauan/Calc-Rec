@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "full": {
+    "schema": 1,
+    "kind": "synthetic",
+    "plan": {
+      "experiment": "synthetic-community-v1",
+      "registered_at": "2026-08-01T00:00:00Z",
+      "enrollment_start": "2026-08-02T00:00:00Z",
+      "enrollment_end": "2026-08-09T00:00:00Z",
+      "followup_hours": 24,
+      "min_units": 6000,
+      "split": 0.5,
+      "alpha": 0.05,
+      "mde": 0.015,
+      "guard": 0.03,
+      "primary_definition": "Synthetic completion of a community onboarding action within 24 hours",
+      "guard_definition": "Synthetic negative onboarding event within 24 hours",
+      "population": "Simulated eligible units only; not real Meu Provao users"
+    },
+    "as_of": "2026-08-11T00:00:00Z",
+    "analysis_after": "2026-08-10T00:00:00Z",
+    "plan_sha256": "a928df0b1c98043ea081cb19d5310ecb7b4925a4696354dab5e85a354cb2890f",
+    "expected_plan_sha256": "a928df0b1c98043ea081cb19d5310ecb7b4925a4696354dab5e85a354cb2890f",
+    "bundle_sha256": "1ecfaf6fab62d202be0ba4810ac3da5b1464d9943e560a75b69b8b67915f9133",
+    "counts": {
+      "A": {
+        "n": 3986,
+        "converted": 854,
+        "bad": 107,
+        "missing_converted": 0,
+        "missing_bad": 0,
+        "immature": 0
+      },
+      "B": {
+        "n": 4014,
+        "converted": 1417,
+        "bad": 54,
+        "missing_converted": 0,
+        "missing_bad": 0,
+        "immature": 0
+      }
+    },
+    "total": 8000,
+    "assignment_mismatches": 0,
+    "delta": 0.00625,
+    "srm_bound": 1,
+    "primary": {
+      "complete_case": 0.13876457486604213,
+      "observed_effect": 0.13876457486604213,
+      "identified_low": 0.13876457486604213,
+      "identified_high": 0.13876457486604213,
+      "confidence_low": 0.09381508983481676,
+      "confidence_high": 0.18323983972994295,
+      "missing_A": 0,
+      "missing_B": 0
+    },
+    "safety": {
+      "complete_case": -0.013391039040228241,
+      "observed_effect": -0.013391039040228241,
+      "identified_low": -0.013391039040228241,
+      "identified_high": -0.013391039040228241,
+      "confidence_low": -0.027364310734609064,
+      "confidence_high": 0.0006144372222665825,
+      "missing_A": 0,
+      "missing_B": 0
+    },
+    "analysis_suppressed": null,
+    "gates": {
+      "calendar_closed": true,
+      "assignment_consistent": true,
+      "both_arms": true,
+      "min_units": true,
+      "no_missing": true,
+      "no_immature": true,
+      "srm_clear": true,
+      "plan_matches": true
+    },
+    "decision": "CANDIDATE_REVIEW",
+    "independent_timestamp_verified": false,
+    "source_completeness_verified": false,
+    "warnings": [
+      "Auditoria de consistência de um arquivo fornecido, não certificação da população ou do momento de registro. Um hash informado separadamente não comprova sua anterioridade.",
+      "Inclua todas as unidades atribuídas, sem excluir não expostas, desistentes ou desfechos ausentes. IDs devem ser aleatórios, criados antes da atribuição, sem vínculo com PII.",
+      "Inferência exige atribuição Bernoulli independente, unidades independentes, desfechos binários fixados previamente, sem interferência ou peeking; não é válida para clusters, seleção pós-atribuição ou logs omitidos.",
+      "Limites de identificação: atribuir 0/1 aos ausentes em cada braço. Limites de confiança conservadores: oito limites unilaterais KL, alpha/8; pressupõem condições do protocolo.",
+      "A interface não revela contagens de sucesso ou estimativas antes do encerramento planejado. Isso não impede que um operador veja o arquivo bruto por outros meios.",
+      "Nenhum resultado autoriza rollout automático. Dados de demonstração não são dados do Meu Provão."
+    ]
+  },
+  "missing": {
+    "schema": 1,
+    "kind": "synthetic",
+    "plan": {
+      "experiment": "synthetic-community-v1",
+      "registered_at": "2026-08-01T00:00:00Z",
+      "enrollment_start": "2026-08-02T00:00:00Z",
+      "enrollment_end": "2026-08-09T00:00:00Z",
+      "followup_hours": 24,
+      "min_units": 6000,
+      "split": 0.5,
+      "alpha": 0.05,
+      "mde": 0.015,
+      "guard": 0.03,
+      "primary_definition": "Synthetic completion of a community onboarding action within 24 hours",
+      "guard_definition": "Synthetic negative onboarding event within 24 hours",
+      "population": "Simulated eligible units only; not real Meu Provao users"
+    },
+    "as_of": "2026-08-11T00:00:00Z",
+    "analysis_after": "2026-08-10T00:00:00Z",
+    "plan_sha256": "a928df0b1c98043ea081cb19d5310ecb7b4925a4696354dab5e85a354cb2890f",
+    "expected_plan_sha256": "a928df0b1c98043ea081cb19d5310ecb7b4925a4696354dab5e85a354cb2890f",
+    "bundle_sha256": "9d0738c53c4c2c059f35dbe631ed4ba40ca61d4236fcabd5fbbfab8f9737c782",
+    "counts": {
+      "A": {
+        "n": 3986,
+        "converted": 854,
+        "bad": 107,
+        "missing_converted": 0,
+        "missing_bad": 0,
+        "immature": 0
+      },
+      "B": {
+        "n": 4014,
+        "converted": 1417,
+        "bad": 44,
+        "missing_converted": 675,
+        "missing_bad": 675,
+        "immature": 0
+      }
+    },
+    "total": 8000,
+    "assignment_mismatches": 0,
+    "delta": 0.00625,
+    "srm_bound": 1,
+    "primary": {
+      "complete_case": 0.2101286818930648,
+      "observed_effect": null,
+      "identified_low": 0.13876457486604213,
+      "identified_high": 0.3069260098436206,
+      "confidence_low": 0.09381508983481676,
+      "confidence_high": 0.35220510147632356,
+      "missing_A": 0,
+      "missing_B": 675
+    },
+    "safety": {
+      "complete_case": -0.013666355755176059,
+      "observed_effect": null,
+      "identified_low": -0.01588231955841459,
+      "identified_high": 0.1522791154191639,
+      "confidence_low": -0.029298329296370405,
+      "confidence_high": 0.17946275108935447,
+      "missing_A": 0,
+      "missing_B": 675
+    },
+    "analysis_suppressed": null,
+    "gates": {
+      "calendar_closed": true,
+      "assignment_consistent": true,
+      "both_arms": true,
+      "min_units": true,
+      "no_missing": false,
+      "no_immature": true,
+      "srm_clear": true,
+      "plan_matches": true
+    },
+    "decision": "BLOCK_MISSING",
+    "independent_timestamp_verified": false,
+    "source_completeness_verified": false,
+    "warnings": [
+      "Auditoria de consistência de um arquivo fornecido, não certificação da população ou do momento de registro. Um hash informado separadamente não comprova sua anterioridade.",
+      "Inclua todas as unidades atribuídas, sem excluir não expostas, desistentes ou desfechos ausentes. IDs devem ser aleatórios, criados antes da atribuição, sem vínculo com PII.",
+      "Inferência exige atribuição Bernoulli independente, unidades independentes, desfechos binários fixados previamente, sem interferência ou peeking; não é válida para clusters, seleção pós-atribuição ou logs omitidos.",
+      "Limites de identificação: atribuir 0/1 aos ausentes em cada braço. Limites de confiança conservadores: oito limites unilaterais KL, alpha/8; pressupõem condições do protocolo.",
+      "A interface não revela contagens de sucesso ou estimativas antes do encerramento planejado. Isso não impede que um operador veja o arquivo bruto por outros meios.",
+      "Nenhum resultado autoriza rollout automático. Dados de demonstração não são dados do Meu Provão."
+    ]
+  }
+}

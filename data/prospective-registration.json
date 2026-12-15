@@ -1,0 +1,131 @@
+{
+  "events": [
+    {
+      "at": "2026-12-02T12:49:30.560097+00:00",
+      "hash": "ccadb89c7693070145bc2a32e5ab72831a7af68f3809570072903c9a59f3c4de",
+      "kind": "INIT",
+      "payload": {
+        "engine_sha256": "5553bb12dd61f9c104cae0a3cbf95d5ac3d3c746fc899bb640147180f195c1e4",
+        "protocol": {
+          "accounting": "Independent monthly cash-to-cash paper exposures; entry and exit costs; no carry of positions",
+          "annual_target": 0.12,
+          "first_month": "2027-01",
+          "lag_months": 2,
+          "lookback": 24,
+          "model": "RMS24",
+          "months": 12,
+          "one_way_cost_bps": 10,
+          "policies": [
+            "risk",
+            "market",
+            "fixed60",
+            "cash"
+          ],
+          "primary": "Paired mean monthly net return difference risk minus cash; descriptive only at fixed end; all 12 months required",
+          "scope": "NEFIN market proxy and risk-free series; no investable or live orders",
+          "secondary": "Net cumulative returns and paired mean difference risk minus full market; monthly drawdown only if complete",
+          "source": "https://nefin.com.br/nefindata/risk-factors/nefin_factors.csv",
+          "version": "paper-rms24-v1"
+        }
+      },
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 1
+    }
+  ],
+  "status": {
+    "status": "ACTIVE_NO_FINAL_SCORE",
+    "registered": true,
+    "protocol": {
+      "version": "paper-rms24-v1",
+      "first_month": "2027-01",
+      "months": 12,
+      "model": "RMS24",
+      "lookback": 24,
+      "lag_months": 2,
+      "annual_target": 0.12,
+      "one_way_cost_bps": 10,
+      "policies": [
+        "risk",
+        "market",
+        "fixed60",
+        "cash"
+      ],
+      "accounting": "Independent monthly cash-to-cash paper exposures; entry and exit costs; no carry of positions",
+      "primary": "Paired mean monthly net return difference risk minus cash; descriptive only at fixed end; all 12 months required",
+      "secondary": "Net cumulative returns and paired mean difference risk minus full market; monthly drawdown only if complete",
+      "scope": "NEFIN market proxy and risk-free series; no investable or live orders",
+      "source": "https://nefin.com.br/nefindata/risk-factors/nefin_factors.csv"
+    },
+    "registered_at": "2026-12-02T12:49:30.560097+00:00",
+    "engine_sha256": "5553bb12dd61f9c104cae0a3cbf95d5ac3d3c746fc899bb640147180f195c1e4",
+    "head_sha256": "ccadb89c7693070145bc2a32e5ab72831a7af68f3809570072903c9a59f3c4de",
+    "event_count": 1,
+    "months": [
+      {
+        "month": "2027-01",
+        "state": "WAITING_FOR_HISTORY",
+        "required_through": "2026-11"
+      },
+      {
+        "month": "2027-02",
+        "state": "SCHEDULED",
+        "required_through": "2026-12"
+      },
+      {
+        "month": "2027-03",
+        "state": "SCHEDULED",
+        "required_through": "2027-01"
+      },
+      {
+        "month": "2027-04",
+        "state": "SCHEDULED",
+        "required_through": "2027-02"
+      },
+      {
+        "month": "2027-05",
+        "state": "SCHEDULED",
+        "required_through": "2027-03"
+      },
+      {
+        "month": "2027-06",
+        "state": "SCHEDULED",
+        "required_through": "2027-04"
+      },
+      {
+        "month": "2027-07",
+        "state": "SCHEDULED",
+        "required_through": "2027-05"
+      },
+      {
+        "month": "2027-08",
+        "state": "SCHEDULED",
+        "required_through": "2027-06"
+      },
+      {
+        "month": "2027-09",
+        "state": "SCHEDULED",
+        "required_through": "2027-07"
+      },
+      {
+        "month": "2027-10",
+        "state": "SCHEDULED",
+        "required_through": "2027-08"
+      },
+      {
+        "month": "2027-11",
+        "state": "SCHEDULED",
+        "required_through": "2027-09"
+      },
+      {
+        "month": "2027-12",
+        "state": "SCHEDULED",
+        "required_through": "2027-10"
+      }
+    ],
+    "summary": null,
+    "source_error": "Official collector dataset required",
+    "source_coverage": null,
+    "clock": "2026-12-02T12:49:30.560097+00:00",
+    "warning": "Local timestamps and hash chain detect accidental changes, not independent proof of publication. Export/anchor head externally before each target month. First observed outcome retained; later revisions are logged."
+  }
+}

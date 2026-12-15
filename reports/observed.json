@@ -1,0 +1,215 @@
+{
+  "assets": [
+    "PETR4",
+    "VALE3",
+    "ITUB4",
+    "MGLU3"
+  ],
+  "periods": {
+    "train": [
+      "2021-12-16",
+      "2024-12-10"
+    ],
+    "validation": [
+      "2024-12-11",
+      "2025-12-09"
+    ],
+    "test": [
+      "2025-12-10",
+      "2026-12-11"
+    ]
+  },
+  "provenance": {
+    "observations": 1245,
+    "seed": null,
+    "sha256": "09ba260c7d36e9c3eea9f6c9989ee31d0000009f0d693f2ec20b5d39c1b455a5",
+    "source_provenance": {
+      "adjustment": "Provider adjusted closes, not independently reconciled",
+      "cash_alignment": "Compound SGS rates in (previous price date, current price date]; require a cash observation on each market return date",
+      "cash_source": {
+        "raw_sha256": "37446db429021040c95c39880ca302eba9963e496750b4c36dad696822d6f26c",
+        "source": "Banco Central do Brasil / SGS 11 / % ao dia ÷ 100",
+        "url": "https://dadosabertos.bcb.gov.br/dataset/11-taxa-de-juros---selic"
+      },
+      "cash_trailing_rows_excluded": 0,
+      "coverage": {
+        "first_price_date": "2021-12-15",
+        "last_common_date": "2026-12-11",
+        "method": "Common overlap; strict union calendar inside overlap; no fill or ticker substitution",
+        "per_asset": {
+          "ITUB4": {
+            "end": "2026-12-11",
+            "observations": 1246,
+            "start": "2021-12-15"
+          },
+          "MGLU3": {
+            "end": "2026-12-11",
+            "observations": 1246,
+            "start": "2021-12-15"
+          },
+          "PETR4": {
+            "end": "2026-12-11",
+            "observations": 1246,
+            "start": "2021-12-15"
+          },
+          "VALE3": {
+            "end": "2026-12-11",
+            "observations": 1246,
+            "start": "2021-12-15"
+          }
+        }
+      },
+      "cutoff_exclusive": "2026-12-15",
+      "generated_at": "2026-12-15T13:45:48.881401+00:00",
+      "point_in_time": false,
+      "price_sources": [
+        {
+          "archive": {
+            "fresh_observations": 1246,
+            "method": "fresh adjusted provider window",
+            "normalized_sha256": "ca37921657b1292151e561d6ab35c755aea2c43511d36256daef6ec16304f4d3",
+            "observations": 1246,
+            "overlap": 0,
+            "status": "provider_window"
+          },
+          "pending_adjustment": "2026-12-14",
+          "price_basis": "adjusted_close",
+          "raw_sha256": "76e1dddac2e0da1d783f201cf16b5e257eaef8a36ec3c0053919d68dfb2a3489",
+          "source": "brapi v2 / adjustedClose",
+          "symbol": "PETR4",
+          "url": "https://brapi.dev/docs/acoes/historico"
+        },
+        {
+          "archive": {
+            "fresh_observations": 1246,
+            "method": "fresh adjusted provider window",
+            "normalized_sha256": "346836973765ef295cdc59fc187c1ddef2474071d08a72270f88a2ba3a1cf48e",
+            "observations": 1246,
+            "overlap": 0,
+            "status": "provider_window"
+          },
+          "pending_adjustment": "2026-12-14",
+          "price_basis": "adjusted_close",
+          "raw_sha256": "acf21e51f5902a8f5101e7c419cd7a8fc49f7dffa66364a3e2627e591bf2abfe",
+          "source": "brapi v2 / adjustedClose",
+          "symbol": "VALE3",
+          "url": "https://brapi.dev/docs/acoes/historico"
+        },
+        {
+          "archive": {
+            "fresh_observations": 1246,
+            "method": "fresh adjusted provider window",
+            "normalized_sha256": "047f69d45c393dee96f13c3a4d2fa1699d030b6b8306b0709e831593a9dac310",
+            "observations": 1246,
+            "overlap": 0,
+            "status": "provider_window"
+          },
+          "pending_adjustment": "2026-12-14",
+          "price_basis": "adjusted_close",
+          "raw_sha256": "902229b8645332fd49bb11f2cd4bfb452379db27ddf939568a2889be85056a18",
+          "source": "brapi v2 / adjustedClose",
+          "symbol": "ITUB4",
+          "url": "https://brapi.dev/docs/acoes/historico"
+        },
+        {
+          "archive": {
+            "fresh_observations": 1246,
+            "method": "fresh adjusted provider window",
+            "normalized_sha256": "90f6ecee69dd22e258605569b3ccf971719eca97aef650e74a8a115a855ada86",
+            "observations": 1246,
+            "overlap": 0,
+            "status": "provider_window"
+          },
+          "pending_adjustment": "2026-12-14",
+          "price_basis": "adjusted_close",
+          "raw_sha256": "e45fc8093d3e931b9d2274bc6cb273c1ed2ece9b0b0c57e928d206f1fe8e7bb9",
+          "source": "brapi v2 / adjustedClose",
+          "symbol": "MGLU3",
+          "url": "https://brapi.dev/docs/acoes/historico"
+        }
+      ],
+      "universe_selection": "Configurable present-day selection; survivorship bias possible"
+    }
+  },
+  "n": 249,
+  "chosen": "Rolling 20",
+  "ranking": [
+    {
+      "id": "Rolling 20",
+      "idx": 0,
+      "loss": -7.316831532799837
+    },
+    {
+      "id": "EWMA 0.94",
+      "idx": 2,
+      "loss": -7.313655504957507
+    },
+    {
+      "id": "EWMA 0.97",
+      "idx": 3,
+      "loss": -7.310002588849918
+    },
+    {
+      "id": "Rolling 60",
+      "idx": 1,
+      "loss": -7.29974578910592
+    },
+    {
+      "id": "EWMA 0.99",
+      "idx": 4,
+      "loss": -7.2910427782836855
+    }
+  ],
+  "ci": {
+    "low": -0.43169224146319435,
+    "high": 0.4929804504127881,
+    "estimate": -0.041404712651709454,
+    "B": 300,
+    "block": 10
+  },
+  "sensitivity": [
+    {
+      "bps": 0,
+      "adaptive": 0.19532803312322922,
+      "baseline": 0.1794307048153143,
+      "vol": 0.14318445404461866
+    },
+    {
+      "bps": 10,
+      "adaptive": 0.1879915759172699,
+      "baseline": 0.17570165264484827,
+      "vol": 0.14310281395653004
+    },
+    {
+      "bps": 25,
+      "adaptive": 0.17706959258609234,
+      "baseline": 0.17012785838797795,
+      "vol": 0.14298811468198838
+    },
+    {
+      "bps": 50,
+      "adaptive": 0.15908466242402053,
+      "baseline": 0.1608907260903747,
+      "vol": 0.14281769912337794
+    }
+  ],
+  "settings": {
+    "target": 0.12,
+    "cost": 0.001,
+    "signal_lag_sessions": 1
+  },
+  "adaptive": {
+    "cagr": 0.1879915759172699,
+    "vol": 0.14310281395653004,
+    "sharpe": 0.33374472174794967,
+    "mdd": -0.16317146954434258,
+    "turnover": 6.082863776965118
+  },
+  "baseline": {
+    "cagr": 0.17570165264484827,
+    "vol": 0.34664464726170796,
+    "sharpe": 0.25722500053831626,
+    "mdd": -0.27289189828957994,
+    "turnover": 3.128528983087286
+  }
+}

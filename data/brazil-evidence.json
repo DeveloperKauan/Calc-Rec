@@ -1,0 +1,233 @@
+{
+  "as_of": "2026-12-02",
+  "kind": "published_annual_index_levels_and_reported_CDI",
+  "sources": {
+    "IBOV": "https://sistemaswebb3-listados.b3.com.br/indexStatisticsPage/variation/IBOVESPA?language=pt-br",
+    "IFIX": "https://sistemaswebb3-listados.b3.com.br/indexStatisticsPage/variation/IFIX?language=pt-br",
+    "IBXL": "https://sistemaswebb3-listados.b3.com.br/indexStatisticsPage/variation/IBXL?language=pt-br",
+    "factors": "https://nefin.com.br/data/risk-factors/",
+    "CDI": "https://app.pione.com.br/indices/cdi"
+  },
+  "rows": [
+    {
+      "year": 2010,
+      "IBOV": 69304.81,
+      "IFIX": 1000,
+      "IBXL": 9634.08,
+      "CDI": null
+    },
+    {
+      "year": 2011,
+      "IBOV": 56754.08,
+      "IFIX": 1165.09,
+      "IBXL": 8279.42,
+      "CDI": 0.116
+    },
+    {
+      "year": 2012,
+      "IBOV": 60952.08,
+      "IFIX": 1573.34,
+      "IBXL": 9096.2,
+      "CDI": 0.084
+    },
+    {
+      "year": 2013,
+      "IBOV": 51507.16,
+      "IFIX": 1374.7,
+      "IBXL": 8695.34,
+      "CDI": 0.0806
+    },
+    {
+      "year": 2014,
+      "IBOV": 50007.41,
+      "IFIX": 1336.72,
+      "IBXL": 8465.97,
+      "CDI": 0.1081
+    },
+    {
+      "year": 2015,
+      "IBOV": 43349.96,
+      "IFIX": 1409.01,
+      "IBXL": 7357.53,
+      "CDI": 0.1324
+    },
+    {
+      "year": 2016,
+      "IBOV": 60227.28,
+      "IFIX": 1864.61,
+      "IBXL": 10066.38,
+      "CDI": 0.14
+    },
+    {
+      "year": 2017,
+      "IBOV": 76402.08,
+      "IFIX": 2226.46,
+      "IBXL": 12765.46,
+      "CDI": 0.0993
+    },
+    {
+      "year": 2018,
+      "IBOV": 87887.27,
+      "IFIX": 2351.59,
+      "IBXL": 14619.96,
+      "CDI": 0.0642
+    },
+    {
+      "year": 2019,
+      "IBOV": 115645.34,
+      "IFIX": 3197.58,
+      "IBXL": 18882,
+      "CDI": 0.0596
+    },
+    {
+      "year": 2020,
+      "IBOV": 119017.24,
+      "IFIX": 2870.15,
+      "IBXL": 19566.37,
+      "CDI": 0.0276
+    },
+    {
+      "year": 2021,
+      "IBOV": 104822.44,
+      "IFIX": 2804.79,
+      "IBXL": 17503.96,
+      "CDI": 0.0442
+    },
+    {
+      "year": 2022,
+      "IBOV": 109734.6,
+      "IFIX": 2867.13,
+      "IBXL": 18504.38,
+      "CDI": 0.1239
+    },
+    {
+      "year": 2023,
+      "IBOV": 134185.24,
+      "IFIX": 3311.43,
+      "IBXL": 22217.05,
+      "CDI": 0.1304
+    },
+    {
+      "year": 2024,
+      "IBOV": 120283.4,
+      "IFIX": 3116.28,
+      "IBXL": 20411.03,
+      "CDI": 0.1088
+    },
+    {
+      "year": 2025,
+      "IBOV": 161125.37,
+      "IFIX": 3775.31,
+      "IBXL": 26965.17,
+      "CDI": 0.1432
+    }
+  ],
+  "csv_sha256": "b9bb7e2a30e292d65d936780e34c26062360fb0a67f373b911e385b3a002c01e",
+  "factor_snapshot": {
+    "as_of": "2026-09-08",
+    "horizons": [
+      "6m",
+      "1y",
+      "5y",
+      "full"
+    ],
+    "published_annualized_percent": [
+      {
+        "factor": "Rm-Rf",
+        "value_weighted": [
+          -7.05,
+          10.87,
+          -3.19,
+          1.26
+        ],
+        "equal_weighted": [
+          -7.05,
+          10.87,
+          -3.19,
+          1.26
+        ]
+      },
+      {
+        "factor": "SMB",
+        "value_weighted": [
+          -19.1,
+          -19.2,
+          -11.14,
+          -2.17
+        ],
+        "equal_weighted": [
+          -25.87,
+          -21.54,
+          -8.8,
+          -3.16
+        ]
+      },
+      {
+        "factor": "HML",
+        "value_weighted": [
+          -6.41,
+          1.94,
+          22.43,
+          3.51
+        ],
+        "equal_weighted": [
+          -7.62,
+          -2.81,
+          12.21,
+          6.61
+        ]
+      },
+      {
+        "factor": "WML",
+        "value_weighted": [
+          -10.03,
+          -12.91,
+          12.21,
+          8.75
+        ],
+        "equal_weighted": [
+          14.14,
+          11.12,
+          13.81,
+          14.62
+        ]
+      },
+      {
+        "factor": "IML",
+        "value_weighted": [
+          -18.48,
+          -25.25,
+          -10.24,
+          -1.49
+        ],
+        "equal_weighted": [
+          -21.31,
+          -18.12,
+          -5.0,
+          -0.22
+        ]
+      },
+      {
+        "factor": "RF",
+        "value_weighted": [
+          14.34,
+          14.44,
+          12.53,
+          11.87
+        ],
+        "equal_weighted": [
+          14.34,
+          14.44,
+          12.53,
+          11.87
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "B3 closing levels are official index observations, not asset prices or executable products.",
+    "CDI annual returns reported by PiOne (underlying B3/BCB SGS 12), rounded to 2 decimals; not independently downloaded from BCB.",
+    "Source selection was retrospective; no causal or investability claim.",
+    "No annual data for 2026 used: year is incomplete."
+  ]
+}

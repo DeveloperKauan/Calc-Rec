@@ -1,0 +1,58 @@
+name: Research checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements-research.txt
+      - run: python tools/make_facts.py
+      - run: python tools/make_quarters.py
+      - run: python tools/protocol_replay.py
+      - run: node tools/experiment_audit_demo.js
+      - run: python tools/build.py
+      - run: node tools/run_demo.js
+      - run: node --test tests/*.test.js
+      - run: python tools/research.py data/atlas-synthetic-returns.csv --output reports/python-quant.json
+      - run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - run: python tools/validation_study.py
+      - run: node tools/stress_execution.js
+      - run: node tools/portfolio_demo.js
+      - run: python tools/validate_portfolio.py
+      - run: node tools/advanced_demo.js
+      - run: python tools/validate_causal.py
+      - run: python tools/validate_nefin.py
+      - run: python tools/validate_desk.py
+      - run: python tools/validate_v07.py
+      - run: pip install -r requirements-browser.txt
+      - run: playwright install --with-deps chromium firefox webkit
+      - run: python tests/browser_test.py
+      - run: python tests/browser_v07.py
+      - run: python tools/prospective.py verify --input data/prospective-registration.json
+      - run: python tests/browser_v08.py
+      - run: python tests/browser_http_v08.py --service-only
+      - run: python tools/validate_protocol_replay.py
+      - run: python tools/audit_prospective.py --receipt data/prospective-registration.json --archive data/nefin-raw
+      - run: python tests/browser_v09.py
+      - run: python tools/validate_experiment_audit.py
+      - run: python tests/browser_v010.py
+      - run: python tests/http_readiness_v010.py
+      - run: |
+          for engine in chromium firefox webkit; do
+            ENGINE=$engine python tests/browser_warm.py
+            ENGINE=$engine python tests/browser_daily.py
+          done
+      - run: |
+          docker build -t lab .
+          docker run -d --name lab-ci -p 127.0.0.1:8000:8000 -v lab-state:/state --read-only --tmpfs /tmp --cap-drop ALL lab
+          curl -fsS --retry 8 --retry-connrefused http://127.0.0.1:8000/api/health
+          docker restart lab-ci
+          curl -fsS --retry 8 --retry-connrefused http://127.0.0.1:8000/api/health

@@ -1,0 +1,3 @@
+'use strict';
+// JSON stdin / stdout boundary for the optional local LLM intent router.
+const E=require('../src/engine.js'),F=require('../data/facts.json'),Q=require('../src/quarter.js'),QF=require('../data/quarters.json'),T=require('../src/temporal-evidence.js');let input='';process.stdin.setEncoding('utf8');process.stdin.on('data',x=>input+=x);process.stdin.on('end',()=>{try{let x=JSON.parse(input);if(typeof x.question!=='string'||x.question.length>500)throw Error('Question must be a string up to 500 characters');let result=T.answer(x.question,F,QF,{asOf:x.asOf??null,intent:x.intent??null});process.stdout.write(JSON.stringify(result)+'\n')}catch(e){process.stderr.write(String(e.message)+'\n');process.exitCode=1}});

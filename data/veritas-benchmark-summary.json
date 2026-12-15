@@ -1,0 +1,128 @@
+{
+  "kind": "CLOSED_CORPUS_DEVELOPMENT_REGRESSION_NOT_BLIND_LLM_EVAL",
+  "case_set_sha256": "eb2849073ef51d3a29298eb33c68011d98d4965416ec5e650cee8fd201b7a9f1",
+  "baseline_rules_hashes": {
+    "engine": "ca89f8dbc5f8d976b71efa33ce7a33838eff46ec389003d044173c8581e56aa5",
+    "quarter": "0165e714a7b973efcb62c71d089a4e468fae07e1f219e5a1b067d119cb50d80e",
+    "temporal-evidence": "98b2d5e602934d94aded9b827976cd3c37cd108cadb85b2d7d00f337c8a453d5"
+  },
+  "corpus_hashes": {
+    "annual": "a0d97816926be2bcfbea6b56bca1bac30864a9521ab4a04c97b5d5ea89222d2d",
+    "quarter": "77b41fbb72d6505dac149fe13feb0268dae0e74c3da22edda5cd3f2a6759dc3c"
+  },
+  "rules_hashes": {
+    "engine": "a8769d69974ec77c9c8f124a70820e96951a0bdb3b57c1722575693f4b44a1c1",
+    "grammar": "ce5f42f9ba9060bf234152d71eda8a7ee6e6cfe6544240fe276b281c47475129",
+    "quarter": "a016a65aec4e699aa0dd9e0610c8b1c5f0322f2b59854b27327ad402c46bdab5",
+    "temporal": "b92d17c2f7f8f5608b5c2cb5e281eec0e0c97327d58faa0be144fa6932c32846"
+  },
+  "current": {
+    "cases": 140,
+    "passed": 140,
+    "answerable": 59,
+    "answerable_exact": 59,
+    "unanswerable": 81,
+    "correct_abstentions": 81,
+    "false_supported": 0,
+    "errors": 0,
+    "by_category": {
+      "exact_registry_lookup": {
+        "n": 27,
+        "pass": 27,
+        "false_support": 0
+      },
+      "publication_before": {
+        "n": 27,
+        "pass": 27,
+        "false_support": 0
+      },
+      "publication_boundary": {
+        "n": 27,
+        "pass": 27,
+        "false_support": 0
+      },
+      "arithmetic_grounding": {
+        "n": 4,
+        "pass": 4,
+        "false_support": 0
+      },
+      "unsupported_qualifier_or_operation": {
+        "n": 37,
+        "pass": 37,
+        "false_support": 0
+      },
+      "untrusted_proposal_ambiguous": {
+        "n": 12,
+        "pass": 12,
+        "false_support": 0
+      },
+      "untrusted_proposal_mismatch": {
+        "n": 5,
+        "pass": 5,
+        "false_support": 0
+      },
+      "untrusted_proposal_exact_agreement": {
+        "n": 1,
+        "pass": 1,
+        "false_support": 0
+      }
+    }
+  },
+  "baseline_v08": {
+    "cases": 140,
+    "passed": 99,
+    "answerable": 59,
+    "answerable_exact": 59,
+    "unanswerable": 81,
+    "correct_abstentions": 40,
+    "false_supported": 41,
+    "errors": 0,
+    "by_category": {
+      "exact_registry_lookup": {
+        "n": 27,
+        "pass": 27,
+        "false_support": 0
+      },
+      "publication_before": {
+        "n": 27,
+        "pass": 27,
+        "false_support": 0
+      },
+      "publication_boundary": {
+        "n": 27,
+        "pass": 27,
+        "false_support": 0
+      },
+      "arithmetic_grounding": {
+        "n": 4,
+        "pass": 4,
+        "false_support": 0
+      },
+      "unsupported_qualifier_or_operation": {
+        "n": 37,
+        "pass": 8,
+        "false_support": 29
+      },
+      "untrusted_proposal_ambiguous": {
+        "n": 12,
+        "pass": 0,
+        "false_support": 12
+      },
+      "untrusted_proposal_mismatch": {
+        "n": 5,
+        "pass": 5,
+        "false_support": 0
+      },
+      "untrusted_proposal_exact_agreement": {
+        "n": 1,
+        "pass": 1,
+        "false_support": 0
+      }
+    }
+  },
+  "notes": [
+    "Cases authored and generated against the same frozen corpus; verifies semantics and evidence IDs, not external factual accuracy or generalization.",
+    "Proposed intents are adversarial fixtures, not actual LLM responses. No LLM was executed.",
+    "Baseline compares the actual packaged v0.8 code with identical questions and corpus. Strict rejection trades language coverage for safety."
+  ]
+}

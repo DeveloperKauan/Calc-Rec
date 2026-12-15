@@ -1,0 +1,21 @@
+{
+  "name": "decision-systems-lab",
+  "version": "0.11.0",
+  "private": true,
+  "description": "Offline-first quantitative, financial evidence, product experimentation and execution research labs",
+  "scripts": {
+    "build": "python tools/build.py",
+    "demo": "node tools/run_demo.js",
+    "test": "node --test tests/*.test.js",
+    "stress": "node tools/stress_execution.js",
+    "market": "python tools/serve_market.py --open",
+    "refresh": "python tools/market_data.py",
+    "replay": "python tools/protocol_replay.py",
+    "benchmark": "node tools/veritas_benchmark_v09.js",
+    "experiment-audit": "node tools/experiment_audit_cli.js",
+    "experiment-audit-demo": "node tools/experiment_audit_demo.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

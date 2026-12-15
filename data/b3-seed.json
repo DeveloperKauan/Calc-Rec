@@ -1,0 +1,650 @@
+{
+  "schema": 1,
+  "snapshot_type": "published_close",
+  "as_of": "2026-12-01",
+  "publication": "2026-12-01T18:41:00-03:00",
+  "source": "Estadão Conteúdo / UOL — Fechamento do mercado financeiro",
+  "url": "https://economia.uol.com.br/noticias/estadao-conteudo/2026/12/01/fechamento-do-mercado-financeiro.amp.htm",
+  "quotes": [
+    {
+      "symbol": "^BVSP",
+      "name": "Ibovespa",
+      "price": 174631.18,
+      "change_pct": -2.08,
+      "unit": "points"
+    },
+    {
+      "symbol": "ITUB4",
+      "name": "Itaú Unibanco PN",
+      "price": 42.34,
+      "change_pct": -3.34,
+      "unit": "BRL"
+    },
+    {
+      "symbol": "PETR4",
+      "name": "Petrobras PN",
+      "price": 41.79,
+      "change_pct": -0.1,
+      "unit": "BRL",
+      "corroboration": {
+        "source": "brapi / consulta de cotação via web",
+        "url": "https://brapi.dev/api/v2/stocks/quote?symbols=PETR4",
+        "market_time": "2026-12-01T21:30:30Z",
+        "price": 41.79,
+        "volume": 52608800
+      }
+    },
+    {
+      "symbol": "VALE3",
+      "name": "Vale ON",
+      "price": 57.09,
+      "change_pct": -0.89,
+      "unit": "BRL",
+      "corroboration": {
+        "source": "brapi / consulta de cotação via web",
+        "url": "https://brapi.dev/api/quote/VALE3",
+        "market_time": "2026-12-01T21:30:30Z",
+        "price": 57.09,
+        "volume": 15671800
+      }
+    },
+    {
+      "symbol": "BBDC4",
+      "name": "Bradesco PN",
+      "price": 15.42,
+      "change_pct": -3.93,
+      "unit": "BRL"
+    },
+    {
+      "symbol": "ABEV3",
+      "name": "Ambev ON",
+      "price": 15.79,
+      "change_pct": -1.44,
+      "unit": "BRL"
+    },
+    {
+      "symbol": "PETR3",
+      "name": "Petrobras ON",
+      "price": 47.18,
+      "change_pct": 0.43,
+      "unit": "BRL"
+    },
+    {
+      "symbol": "MBRF3",
+      "name": "MBRF ON",
+      "price": 18.32,
+      "change_pct": -3.83,
+      "unit": "BRL"
+    },
+    {
+      "symbol": "ITSA4",
+      "name": "Itaúsa PN",
+      "price": 13.95,
+      "change_pct": -3.33,
+      "unit": "BRL"
+    }
+  ],
+  "samples": {
+    "PETR4": {
+      "source": "Investing.com — histórico PETR4",
+      "url": "https://br.investing.com/equities/petrobras-pn-historical-data",
+      "basis": "displayed_close_unverified_adjustment",
+      "points": [
+        [
+          "2026-11-25",
+          41.36
+        ],
+        [
+          "2026-11-26",
+          43.19
+        ],
+        [
+          "2026-11-27",
+          42.14
+        ],
+        [
+          "2026-11-30",
+          41.83
+        ],
+        [
+          "2026-12-01",
+          41.79
+        ]
+      ]
+    },
+    "VALE3": {
+      "source": "Investing.com — histórico VALE3",
+      "url": "https://br.investing.com/equities/vale-on-n1-historical-data",
+      "basis": "displayed_close_unverified_adjustment",
+      "points": [
+        [
+          "2026-11-25",
+          56.9
+        ],
+        [
+          "2026-11-26",
+          58.73
+        ],
+        [
+          "2026-11-27",
+          57.19
+        ],
+        [
+          "2026-11-30",
+          57.6
+        ],
+        [
+          "2026-12-01",
+          57.09
+        ]
+      ]
+    }
+  },
+  "catalog": {
+    "source": "brapi / resposta pública consultada via web",
+    "url": "https://brapi.dev/api/quote/list",
+    "retrieved_at": null,
+    "capture_date": "2026-12-02",
+    "market_as_of": null,
+    "complete": false,
+    "coverage": "Amostra manual de 45 registros de uma resposta pública. Não é o catálogo integral nem uma data de pregão certificada. Valores não usados em backtest.",
+    "total": 45,
+    "rows": [
+      {
+        "symbol": "BBAS3",
+        "name": "Banco do Brasil",
+        "price": 17.15,
+        "change_pct": 2.82,
+        "volume": 72750900,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Finance"
+      },
+      {
+        "symbol": "COGN3",
+        "name": "Cogna",
+        "price": 1.89,
+        "change_pct": -5.03,
+        "volume": 71829300,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Commercial Services"
+      },
+      {
+        "symbol": "MGLU3",
+        "name": "Magazine Luiza",
+        "price": 12.04,
+        "change_pct": -0.99,
+        "volume": 68674000,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Retail Trade"
+      },
+      {
+        "symbol": "B3SA3",
+        "name": "B3",
+        "price": 16.55,
+        "change_pct": -4.06,
+        "volume": 61416100,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Finance"
+      },
+      {
+        "symbol": "BBDC4",
+        "name": "Bradesco PN",
+        "price": 15.42,
+        "change_pct": -3.93,
+        "volume": 55002500,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Finance"
+      },
+      {
+        "symbol": "PETR4",
+        "name": "Petrobras PN",
+        "price": 41.79,
+        "change_pct": -0.1,
+        "volume": 52608800,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Energy Minerals"
+      },
+      {
+        "symbol": "CSAN3",
+        "name": "Cosan",
+        "price": 3.84,
+        "change_pct": -2.78,
+        "volume": 37059900,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Utilities"
+      },
+      {
+        "symbol": "PMAM3",
+        "name": "Paranapanema",
+        "price": 0.17,
+        "change_pct": -15.0,
+        "volume": 30082800,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Non-Energy Minerals"
+      },
+      {
+        "symbol": "ABEV3",
+        "name": "Ambev",
+        "price": 15.79,
+        "change_pct": -1.44,
+        "volume": 29598600,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Consumer Non-Durables"
+      },
+      {
+        "symbol": "VAMO3",
+        "name": "Vamos",
+        "price": 3.25,
+        "change_pct": -4.97,
+        "volume": 29065600,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Finance"
+      },
+      {
+        "symbol": "SBSP3",
+        "name": "Sabesp",
+        "price": 29.63,
+        "change_pct": -1.82,
+        "volume": 26301900,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Utilities"
+      },
+      {
+        "symbol": "MOVI3",
+        "name": "Movida",
+        "price": 7.05,
+        "change_pct": -12.53,
+        "volume": 24641800,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Finance"
+      },
+      {
+        "symbol": "CPLE3",
+        "name": "Copel",
+        "price": 15.87,
+        "change_pct": -3.93,
+        "volume": 23634300,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Utilities"
+      },
+      {
+        "symbol": "ITUB4",
+        "name": "Itaú Unibanco PN",
+        "price": 42.34,
+        "change_pct": -3.38,
+        "volume": 22301300,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Finance"
+      },
+      {
+        "symbol": "PCAR3",
+        "name": "GPA",
+        "price": 3.94,
+        "change_pct": 5.07,
+        "volume": 21926000,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Retail Trade"
+      },
+      {
+        "symbol": "ASAI3",
+        "name": "Assaí",
+        "price": 11.12,
+        "change_pct": -2.2,
+        "volume": 21757000,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Retail Trade"
+      },
+      {
+        "symbol": "MOTV3",
+        "name": "Motiva",
+        "price": 17.46,
+        "change_pct": -1.58,
+        "volume": 21710100,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Transportation"
+      },
+      {
+        "symbol": "RENT3",
+        "name": "Localiza",
+        "price": 31.6,
+        "change_pct": -9.38,
+        "volume": 21183000,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Finance"
+      },
+      {
+        "symbol": "LREN3",
+        "name": "Lojas Renner",
+        "price": 9.9,
+        "change_pct": -3.7,
+        "volume": 21052700,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Retail Trade"
+      },
+      {
+        "symbol": "POMO4",
+        "name": "Marcopolo PN",
+        "price": 3.59,
+        "change_pct": -4.01,
+        "volume": 20669700,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Producer Manufacturing"
+      },
+      {
+        "symbol": "BEEF3",
+        "name": "Minerva",
+        "price": 3.8,
+        "change_pct": -5.71,
+        "volume": 18511200,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Distribution Services"
+      },
+      {
+        "symbol": "CSNA3",
+        "name": "CSN",
+        "price": 3.81,
+        "change_pct": -4.99,
+        "volume": 17927500,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Non-Energy Minerals"
+      },
+      {
+        "symbol": "ROXO34",
+        "name": "ROXO34",
+        "price": 12.05,
+        "change_pct": -1.15,
+        "volume": 17528620,
+        "market_cap": null,
+        "type": "bdr",
+        "subtype": "bdr",
+        "sector": "Finance"
+      },
+      {
+        "symbol": "UGPA3",
+        "name": "Ultrapar",
+        "price": 31.45,
+        "change_pct": -3.76,
+        "volume": 16631900,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Retail Trade"
+      },
+      {
+        "symbol": "ECOR3",
+        "name": "EcoRodovias",
+        "price": 7.87,
+        "change_pct": -4.49,
+        "volume": 16274600,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Transportation"
+      },
+      {
+        "symbol": "NATU3",
+        "name": "Natura",
+        "price": 4.41,
+        "change_pct": -6.57,
+        "volume": 16271200,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Consumer Non-Durables"
+      },
+      {
+        "symbol": "ITSA4",
+        "name": "Itaúsa PN",
+        "price": 13.95,
+        "change_pct": -3.46,
+        "volume": 16020000,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Finance"
+      },
+      {
+        "symbol": "VALE3",
+        "name": "Vale",
+        "price": 57.09,
+        "change_pct": -0.89,
+        "volume": 15671800,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Non-Energy Minerals"
+      },
+      {
+        "symbol": "RAIL3",
+        "name": "Rumo",
+        "price": 17.44,
+        "change_pct": -2.95,
+        "volume": 15277800,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Transportation"
+      },
+      {
+        "symbol": "CVCB3",
+        "name": "CVC Brasil",
+        "price": 0.9,
+        "change_pct": -2.17,
+        "volume": 14940200,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Consumer Services"
+      },
+      {
+        "symbol": "MRVE3",
+        "name": "MRV",
+        "price": 5.5,
+        "change_pct": -5.5,
+        "volume": 14775100,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Consumer Durables"
+      },
+      {
+        "symbol": "BBSE3",
+        "name": "BB Seguridade",
+        "price": 36.81,
+        "change_pct": -3.54,
+        "volume": 14440800,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Finance"
+      },
+      {
+        "symbol": "NVDC34",
+        "name": "NVDC34",
+        "price": 18.4,
+        "change_pct": 4.49,
+        "volume": 14264841,
+        "market_cap": null,
+        "type": "bdr",
+        "subtype": "bdr",
+        "sector": "Electronic Technology"
+      },
+      {
+        "symbol": "PGMN3",
+        "name": "Pague Menos",
+        "price": 2.83,
+        "change_pct": -4.39,
+        "volume": 13381500,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Retail Trade"
+      },
+      {
+        "symbol": "GOAU4",
+        "name": "Metalúrgica Gerdau",
+        "price": 11.86,
+        "change_pct": -0.92,
+        "volume": 12791000,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Non-Energy Minerals"
+      },
+      {
+        "symbol": "BBDC3",
+        "name": "Bradesco ON",
+        "price": 14.1,
+        "change_pct": -3.62,
+        "volume": 12176900,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Finance"
+      },
+      {
+        "symbol": "USIM5",
+        "name": "Usiminas",
+        "price": 5.07,
+        "change_pct": -2.69,
+        "volume": 11930900,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Non-Energy Minerals"
+      },
+      {
+        "symbol": "BHIA3",
+        "name": "Casas Bahia",
+        "price": 0.74,
+        "change_pct": 4.23,
+        "volume": 11390500,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Retail Trade"
+      },
+      {
+        "symbol": "CMIG4",
+        "name": "Cemig PN",
+        "price": 11.29,
+        "change_pct": -1.57,
+        "volume": 11215100,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Utilities"
+      },
+      {
+        "symbol": "ENEV3",
+        "name": "Eneva",
+        "price": 29.25,
+        "change_pct": -2.24,
+        "volume": 10995200,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Utilities"
+      },
+      {
+        "symbol": "CXSE3",
+        "name": "Caixa Seguridade",
+        "price": 20.04,
+        "change_pct": -2.62,
+        "volume": 10832800,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Finance"
+      },
+      {
+        "symbol": "FLRY3",
+        "name": "Fleury",
+        "price": 23.8,
+        "change_pct": -1.16,
+        "volume": 10831100,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Health Services"
+      },
+      {
+        "symbol": "BPAC11",
+        "name": "BTG Pactual",
+        "price": 58.35,
+        "change_pct": -4.58,
+        "volume": 10390400,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "unit",
+        "sector": "Finance"
+      },
+      {
+        "symbol": "TIMS3",
+        "name": "TIM",
+        "price": 21.73,
+        "change_pct": -3.89,
+        "volume": 10079400,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Communications"
+      },
+      {
+        "symbol": "CEAB3",
+        "name": "C&A",
+        "price": 8.61,
+        "change_pct": -6.11,
+        "volume": 9705700,
+        "market_cap": null,
+        "type": "stock",
+        "subtype": "stock",
+        "sector": "Retail Trade"
+      }
+    ]
+  }
+}
