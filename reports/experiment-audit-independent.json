@@ -1,0 +1,7 @@
+{
+  "source": "synthetic bundles only",
+  "method": "independent SHA-256 assignment; Python Counter; SciPy brentq inversion of relative entropy",
+  "checks": 16048,
+  "max_abs_error": 1.2490009027033011e-15,
+  "status": "PASS"
+}

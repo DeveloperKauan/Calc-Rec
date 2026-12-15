@@ -1,0 +1,8 @@
+{
+  "deployed": "https://decision-systems-lab.rayo-da-vila-5801.chatgpt.site",
+  "source_commit": "6bf44607f6fa12a8938aa980176bf0d7ffe72c1e",
+  "app_scripts_verified": 37,
+  "build_sha256": "9016da8fd6631cb26a26b68675976ff1f1c3cebb005c773f7813f7f7f3068872",
+  "independently_refetched_public_data_sha256": "025bca093cd54e0b1060c907971d15b5423cb10cb8a6c153d894e534fcedafc3",
+  "frozen_registration_sha256": "41eafd945b1144b529dbd1f69b5264a6faf405a22e84d7aeedc0e58da8e0e3c0"
+}

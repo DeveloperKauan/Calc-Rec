@@ -50,6 +50,11 @@ jobs:
             ENGINE=$engine python tests/browser_warm.py
             ENGINE=$engine python tests/browser_daily.py
           done
+  docker:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 tools/build.py
       - run: |
           docker build -t lab .
           docker run -d --name lab-ci -p 127.0.0.1:8000:8000 -v lab-state:/state --read-only --tmpfs /tmp --cap-drop ALL lab
