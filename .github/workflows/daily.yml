@@ -1,24 +1,28 @@
-name: Refresh public disclosures
+name: Refresh B3 and CVM
 on:
   schedule:
-    - cron: '37 11 * * 1-5'
+    - cron: '23 */2 * * *'
   workflow_dispatch:
+  push:
+    paths: ['.github/workflows/daily.yml']
 permissions:
   contents: write
 concurrency: public-disclosures
 jobs:
   refresh:
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
-      - run: |
-          python tools/public_data.py
+      - name: Reconcile B3 and CVM
+        run: |
+          if [ "$(date -u +%d%H)" = 0108 ]; then python tools/directory.py; fi
+          python tools/equities.py
           python tools/build.py
-          git add -- data/public.json
+          git add -- data/equities.json.gz data/issuers.json
           git diff --cached --quiet && exit 0
-          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Refresh CVM and BCB public snapshot'
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Refresh dated B3 and CVM observations'
           git push origin HEAD:main
