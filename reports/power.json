@@ -1,0 +1,41 @@
+{
+  "kind": "planning assumptions only",
+  "baseline": 0.1,
+  "alternative": 0.15,
+  "bad": 0.05,
+  "guard": 0.03,
+  "mde": 0.015,
+  "seed": 20261215,
+  "trials": 10000,
+  "assumptions": "Independent endpoints, complete observation, 50/50, fixed horizon, no SRM gate simulated",
+  "results": [
+    {
+      "total": 6000,
+      "primary": 0.3542,
+      "safety": 0.7945,
+      "joint": 0.2801,
+      "joint_lower_union": 0.14870000000000005
+    },
+    {
+      "total": 12000,
+      "primary": 0.911,
+      "safety": 0.9987,
+      "joint": 0.9101,
+      "joint_lower_union": 0.9097
+    },
+    {
+      "total": 18000,
+      "primary": 0.996,
+      "safety": 1.0,
+      "joint": 0.996,
+      "joint_lower_union": 0.996
+    },
+    {
+      "total": 24000,
+      "primary": 0.9999,
+      "safety": 1.0,
+      "joint": 0.9999,
+      "joint_lower_union": 0.9999
+    }
+  ]
+}

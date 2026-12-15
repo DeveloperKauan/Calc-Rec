@@ -1,0 +1,31 @@
+{
+  "url": "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_D14122026.ZIP",
+  "date": "2026-12-14",
+  "archive_sha256": "45970ee88cd3351627b44cd03e83fe6aaa933a339b683d3765c3fdcbf1798c0d",
+  "checks": [
+    {
+      "ticker": "PETR4",
+      "matched": true,
+      "adjustment_pending": true,
+      "hash": "9cb3dcf9617e8817b4920deaef8c9d97408b94bec6e6a53de722b5d66bd935c1"
+    },
+    {
+      "ticker": "VALE3",
+      "matched": true,
+      "adjustment_pending": true,
+      "hash": "e060d847e95d13a872f748498392974fe771ee90e427ecabb459e43bd5d92ff8"
+    },
+    {
+      "ticker": "ITUB4",
+      "matched": true,
+      "adjustment_pending": true,
+      "hash": "4df5f284dedbd02572d76deb499a9fc0f9c64124dc2aeef5366be04758ecf5a9"
+    },
+    {
+      "ticker": "MGLU3",
+      "matched": true,
+      "adjustment_pending": true,
+      "hash": "b0ee973136e932493f932c584f46a6e7d876e5736f5faa5d55be4623aedb7746"
+    }
+  ]
+}

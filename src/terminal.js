@@ -37,16 +37,23 @@ async function publicUpdate(){
 }
 function dailyStrip(){
  const el=get('daily');if(!el)return;
+ const active=el.contains(document.activeElement)?document.activeElement:null;
+ const scroll=el.querySelector('.tape')?.scrollLeft||0;
  const cash=publication.cash.values,d=Object.keys(cash).sort().at(-1);
  const tickers=[...new Set([...pins,...issuers])];
  el.innerHTML=`<button class="find-company" id="open-company"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg> Buscar e comparar <kbd>/</kbd></button>
  <div class="tape">${tickers.map(t=>{const q=b3cache.quotes[t];return `<button data-company="${t}">${pins.includes(t)?'★ ':''}${t} <b>${q?b3Price(q):'DFP'}</b> <small>${q?dayBR(q.as_of):filingRows(t).at(-1)?.year||'—'}</small></button>`}).join('')}</div>
  <a href="https://dadosabertos.bcb.gov.br/dataset/11-taxa-de-juros---selic" target="_blank" rel="noopener noreferrer">Selic diária <b>${pct(cash[d],6)}</b> <small>${dayBR(d)}</small></a>`;
+ el.querySelector('.tape').scrollLeft=scroll;
+ if(active)(active.id?get('open-company'):el.querySelector('[data-company="'+active.dataset.company+'"]'))?.focus({preventScroll:true});
  get('open-company').onclick=()=>companyDialog(focusTicker,true);
  el.querySelectorAll('[data-company]').forEach(b=>b.onclick=()=>companyDialog(b.dataset.company));
 }
 function updateOverview(){
  if(!get('daily'))return;
+ const snapshot=JSON.stringify([b3Mode,b3Busy,b3Message,b3cache.quotes]);
+ if(get('daily')._last===snapshot)return;
+ get('daily')._last=snapshot;
  dailyStrip();
  const all=Object.values(b3cache.quotes).filter(b3QuoteValid);
  const stocks=all.filter(q=>q.unit==='BRL').sort((a,b)=>b.as_of.localeCompare(a.as_of)||a.symbol.localeCompare(b.symbol));
@@ -115,6 +122,9 @@ document.addEventListener('keydown',e=>{
 function researchCard(p){
  const {book,observed,model}=window.RESULTS;
  const copy={
+  product:['Meu Provão · viabilidade do teste de comunidade',
+   'Planejamento simulado · sem participantes reais',
+   'Em 10 mil simulações, 6 mil participantes deram 28% de chance de atender aos dois critérios. Com 12 mil, 91%. Hipóteses: cliques de 10% para 15%, erros estáveis em 5%, ganho mínimo de 1,5 pp e limite de dano de 3 pp. O clique não comprova entrada ou aprovação.',window.RESULTS.power],
   atlas:['Estudo B3 · '+observed.n+' pregões de teste',
    'PETR4, VALE3, ITUB4 e MGLU3 · '+observed.periods.test.join(' → '),
    'Volatilidade anual de '+pct(observed.adaptive.vol,2)+' com '+observed.chosen+' e '+pct(observed.baseline.vol,2)+' com pesos iguais. Diferença de retorno médio anualizado, IC bootstrap de 95%: '+pct(observed.ci.low)+' a '+pct(observed.ci.high)+'. Universo escolhido hoje, ajustes da brapi e caixa SGS 11. Resultado congelado, separado do simulador abaixo.',observed],

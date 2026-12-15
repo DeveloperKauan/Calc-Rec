@@ -52,7 +52,16 @@ class NefinTests(unittest.TestCase):
             store=N.NefinMarketStore(Path(t)/'c.json',24);fixture=N.refresh(N.blank(),lambda:daily_fixture(),'2026-09');store.cache=fixture
             with patch('nefin_market.refresh',return_value=dict(fixture,error='offline')):self.assertFalse(store.collect());self.assertEqual(store.view()['dataset'],fixture['dataset']);self.assertFalse(store.view()['running'])
     def test_factor_inference_holm(self):
-        D=json.loads((ROOT/'data/nefin-factor-daily-study.json').read_text());p=D['periods'][0];self.assertEqual(p['n'],6362);r=p['results'];self.assertEqual(len(r),6);out=S.holm([S.inference(x['factor'],x['mean'],x['vol'],x['se']) for x in r]);self.assertEqual(out,r);self.assertTrue(all(x['holm']>.05 for x in r[:5]));self.assertAlmostEqual(r[3]['holm'],.07989017,places=7)
+        D=json.loads((ROOT/'data/nefin-factor-daily-study.json').read_text());p=D['periods'][0];self.assertEqual(p['n'],6362);r=p['results'];self.assertEqual(len(r),6);out=S.holm([S.inference(x['factor'],x['mean'],x['vol'],x['se']) for x in r])
+        # libm erfc can differ by a few ULPs between glibc builds.
+        import math
+        for got,want in zip(out,r,strict=True):
+            self.assertEqual(got.keys(),want.keys())
+            for key,value in want.items():
+                if key in ('p','holm') and value is not None:
+                    self.assertLessEqual(abs(got[key]-value),4*math.ulp(value))
+                else:self.assertEqual(got[key],value)
+        self.assertTrue(all(x['holm']>.05 for x in r[:5]));self.assertAlmostEqual(r[3]['holm'],.07989017,places=7)
     def test_hac_against_statsmodels(self):
         import numpy as np, statsmodels.api as sm
         rng=np.random.default_rng(911);e=rng.normal(0,.01,600);a=e[1:]+.5*e[:-1];m,v,se=S.hac(a,5);fit=sm.OLS(a,np.ones((len(a),1))).fit(cov_type='HAC',cov_kwds={'maxlags':5,'use_correction':False});self.assertAlmostEqual(m,252*fit.params[0],places=12);self.assertAlmostEqual(se,252*fit.bse[0],places=12)
