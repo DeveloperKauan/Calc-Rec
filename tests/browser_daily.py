@@ -11,11 +11,28 @@ with sync_playwright() as p:
         page.set_default_timeout(5500)
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
-        page.route('**/*',lambda r:r.fulfill(path=root/'dist/index.html',content_type='text/html; charset=utf-8') if r.request.is_navigation_request() else r.abort())
+        # Exercise both a transport failure and a provider refusing requests.
+        # During the repeated-navigation scenario use a deterministic HTTP response.
+        # WebKit reports interrupted cross-origin retries as page errors on reload.
+        def fixture(route):
+            if route.request.is_navigation_request():
+                route.fulfill(path=root/'dist/index.html',content_type='text/html; charset=utf-8')
+            elif width==390 and route.request.url.startswith('https://brapi.dev/'):
+                route.fulfill(status=429,headers={'Access-Control-Allow-Origin':'*'},body='Rate limited')
+            else:
+                route.abort()
+        page.route('**/*',fixture)
         page.goto('https://test.invalid/')
+        # Finish the fallback, including network retries, before navigating away.
+        page.evaluate('''async () => {
+            for (let i=0; i<100 && (b3Busy || eqBusy); i++)
+                await new Promise(resolve=>setTimeout(resolve,50));
+            if (b3Busy || eqBusy) throw Error('Fallback did not settle');
+        }''')
         assert page.evaluate('isSecureContext && !!crypto.subtle')
         assert page.evaluate('eqValid(window.EQUITIES)')
         if width==390:
+            assert page.evaluate("eqStock('PETR4').price>0")
             page.click('#eq-pin')
             assert page.locator('[data-review="PETR4"]').count()==1
             page.evaluate('''()=>{
@@ -27,6 +44,8 @@ with sync_playwright() as p:
               }
               localStorage.setItem("dsl-last-observation-1",JSON.stringify(data))
             }''')
+            assert page.evaluate("Object.keys(b3cache.status.quote_errors).length===4")
+            assert 'Cópia local' in page.inner_text('#sync')
             for _ in range(2):
                 page.reload()
                 assert 'Novo balanço' in page.inner_text('[data-review="PETR4"]')
