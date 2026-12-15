@@ -1,10 +1,14 @@
 # Decision Systems Lab
 
-[Open the terminal](https://decision-systems-lab.rayo-da-vila-5801.chatgpt.site) · [Evidence and release gates](docs/DELIVERY.md) · [Reproduction guide](START_HERE.md) · [CI](https://github.com/DeveloperKauan/Calc-Rec/actions/workflows/research-ci.yml)
+[Open the terminal](https://decision-systems-lab.rayo-da-vila-5801.chatgpt.site) · [Equities and verification](docs/EQUITIES.md) · [Earlier release gates](docs/DELIVERY.md) · [Reproduction guide](START_HERE.md) · [CI](https://github.com/DeveloperKauan/Calc-Rec/actions/workflows/research-ci.yml)
 
 A Brazilian equity research terminal for investigating what would change a decision. The UI is in Brazilian Portuguese. The research code runs independently of the UI. No brokerage connection or investment recommendations.
 
-Press **/**, select **PETR4**, choose **Margem líquida**, and compare with **VALE3**. Expand the source disclosure to inspect the annual accounts behind each observation. Export both series or start a thesis. Pin symbols for the next visit on this browser.
+Press **/**, select **PETR4**, choose **Margem**, and compare with **VALE3**. Expand the source disclosure to inspect the annual accounts behind each observation. Export both series or start a thesis. Pin symbols for the next visit on this browser.
+
+## Brazilian equities
+
+[Open ITUB4](https://decision-systems-lab.rayo-da-vila-5801.chatgpt.site/?acao=ITUB4) or search by ticker, company or CNPJ. The 15 December 2026 release indexed 481 codes, including 434 with trades in the historical window. Compare up to four symbols, inspect annual and trailing statements and export the evidence. A personal price CSV stays in the current tab. [Coverage, calculation rules, known gaps and checks](docs/EQUITIES.md).
 
 ## Four decisions
 
@@ -42,8 +46,8 @@ python tests/browser_daily.py
 
 ## Deployment boundary
 
-- **Public** — the only deployed artifact is the static HTML under `dist/`. Script hashes restrict execution. A scheduled GitHub job refreshes the versioned CVM/BCB JSON on weekdays at 11:37 UTC. Reloading the site requests that JSON. Quotes and the catalog use public brapi endpoints directly from the browser. Provider coverage, CORS, cache age and quotas can vary. Read each date.
-- **Private** — a single-user Python service on loopback validates adjusted bars, compounds SGS 11 cash, journals accepted snapshots and serves local research. The browser never receives the provider token. Do not forward this port through an internet proxy. Historical quotes and adjusted prices stay outside Git.
+- **Public** — the only deployed artifact is the static HTML under `dist/`. Script hashes restrict execution. A scheduled GitHub job checks B3 and CVM every two hours. The app requests the compressed dataset on launch and every two hours. Official closing prices are D-1 or earlier. Supplemental quotes and the optional catalog use public brapi endpoints directly from the browser. Provider coverage, CORS, cache age and quotas can vary. Read each date.
+- **Private** — a single-user Python service on loopback validates adjusted bars, compounds SGS 11 cash, journals accepted snapshots and serves local research. The browser never receives the provider token. Do not forward this port through an internet proxy. Private adjusted series stay outside Git.
 - **Offline** — bundled disclosures, historical studies and explicit synthetic examples remain usable. The public Atlas simulator starts with synthetic data unless a validated collection or user file is selected. The archived empirical report is available separately inside Atlas.
 - **Storage** — thesis drafts and pins live on the current browser origin. Export before clearing site data. No cross-device synchronization. Public hosting and data providers receive normal HTTP requests. No participant telemetry is enabled.
 
