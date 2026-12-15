@@ -330,3 +330,20 @@ main .shell{padding:23px clamp(18px,2.3vw,38px) 48px}
 }
 @media(max-width:365px){#equity-home .quick button{font-size:10px}}
 
+
+.daily-review{padding:17px 20px;border:1px solid #54432d;border-radius:10px;background:linear-gradient(110deg,#241e16,#191917)}
+.daily-review .review-list{overflow:auto;max-height:196px;margin:9px 0 7px;scrollbar-color:#514732 transparent}
+#equity-home .daily-review .review-list button{display:grid;grid-template-columns:85px 1fr minmax(90px,26%);width:100%;align-items:center;text-align:left;gap:10px;background:none;border:none;border-top:1px solid #40392d;padding:12px 0;color:var(--ink);font-weight:450;line-height:1.55}
+#equity-home .daily-review .review-list button:hover{background:#342a1a}
+.review-list button strong{color:#ffc066;text-align:right;font-weight:550}
+.review-list button b{font:650 15px var(--sans)}
+@media(max-width:800px){
+ .daily-review{padding:13px}
+ #equity-home .daily-review .review-list button{grid-template-columns:auto 1fr;gap:5px;font-size:12px}
+ .review-list button>span{grid-column:1/-1;grid-row:2}
+ .daily-review .eq-row{gap:5px}
+}
+
+.first-watch{font-size:13px;color:#c5bfb4;display:flex;align-items:center;gap:9px}
+.first-watch span{color:var(--accent);font:20px var(--sans)}
+@media(max-width:800px){.first-watch{font-size:12px}}

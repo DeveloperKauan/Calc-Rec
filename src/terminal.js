@@ -146,7 +146,7 @@ function eqHome(){
  const el=get('equity-home'),t=focusTicker,s=eqStock(t),i=eqInfo(t),f=fundamentals(t);
  const sectors=[...new Set(Object.values(eq.issuers).map(i=>i.sector).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
  el.innerHTML=`<div class="eq-row eq-head"><h1>Mercado <em>/</em> B3</h1><button id="open-company"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="8" cy="8" r="6"/><path d="M13 13L18 18"/></svg>Buscar ação, empresa ou CNPJ <kbd>/</kbd></button><button id="eq-refresh" title="Atualizar a base">↻ &nbsp; Atualizar</button></div>
- ${marketBar()}
+ ${marketBar()}${dailyReview()}
  <div class="eq-grid"><section class="eq-card main-chart"><div class="eq-row"><div class="eq-id">${eqBadge(t)}<div><h2>${t}</h2><small>${esc(s.label)} · ${esc(s.kind)}</small></div></div>
  <div class="eq-actions"><button id="eq-pin" aria-label="Favoritar ${t}" aria-pressed="${pins.includes(t)}">${pins.includes(t)?'★':'☆'}</button><button class="eq-primary" id="eq-compare">＋ Comparar</button></div></div>
  <div class="eq-price">${eqMoney(f.price)} ${eqChange(f.change)} <small>${esc(eqStamp(t))}</small></div>
@@ -165,6 +165,7 @@ function eqHome(){
  <small>Inclui códigos sem preço e históricos. Volume e variação do último pregão com cotação para cada papel. ¹ Conta 3.01 da DRE. Abra os indicadores para conferir definições.</small></section>`;
  eqStatus();quoteNote();eqChart(get('eq-main-chart'),[t]);
  get('open-company').onclick=()=>companyDialog(t,true);
+ el.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>{profileTab='review';eqSelect(b.dataset.review);get('reading').scrollIntoView()});
  showReading(t);
  get('jump-screen').onclick=()=>document.querySelector('.eq-screen').scrollIntoView();
  el.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{profileTab=b.dataset.jump;showReading(t);get('reading').scrollIntoView()});

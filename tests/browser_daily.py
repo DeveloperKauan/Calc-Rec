@@ -16,6 +16,25 @@ with sync_playwright() as p:
         assert page.evaluate('isSecureContext && !!crypto.subtle')
         assert page.evaluate('eqValid(window.EQUITIES)')
         if width==390:
+            page.click('#eq-pin')
+            assert page.locator('[data-review="PETR4"]').count()==1
+            page.evaluate('''()=>{
+              const data=JSON.parse(localStorage.getItem("dsl-last-observation-1"));
+              for(const k of ["last","checked"]){
+                data.PETR4[k].date=eq.days.at(-2);
+                data.PETR4[k].price=42;
+                data.PETR4[k].filing="TEST v1";
+              }
+              localStorage.setItem("dsl-last-observation-1",JSON.stringify(data))
+            }''')
+            for _ in range(2):
+                page.reload()
+                assert 'Novo balanço' in page.inner_text('[data-review="PETR4"]')
+                assert '42,00' in page.inner_text('[data-review="PETR4"]')
+            page.click('[data-review="PETR4"]')
+            page.click('#rule-save')
+            assert 'Novo balanço' not in page.inner_text('[data-review="PETR4"]')
+            page.click('#eq-pin')
             page.click('[data-jump="review"]')
             page.fill('#rule-price','-4')
             page.click('#rule-save')

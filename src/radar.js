@@ -10,8 +10,14 @@ try{
 }catch{}
 function reviewReasons(t){
  const r=reviews[t],s=eqStock(t),b=eqInfo(t).latest,d=deskStore.drafts[t],why=[];
+ if(observed[t]?.asof>eq.asof)return ['Base anterior à última consulta'];
  if(d?.reviewDate&&d.status!=='closed'&&d.reviewDate<=b3DayISO(Date.now()))why.push('Revisão em '+eqDate(d.reviewDate));
- if(!r)return why;
+ if(!r){
+  const checkpoint=observed[t]?.checked;
+  if(checkpoint?.isin&&s.isin!==checkpoint.isin)why.push('ISIN alterado');
+  if(checkpoint&&b&&checkpoint.filing!==snapshotOf(t).filing)why.push('Novo balanço ou revisão');
+  return why;
+ }
  if(r.isin&&s.isin!==r.isin)return [...why,'ISIN alterado'];
  if(b&&(b.doc!==r.doc||b.v!==r.version))why.push('Novo balanço ou revisão');
  if(r.target&&s.date===eq.days.at(-1)&&s.price&&(r.side==='above'?s.price>=r.target:s.price<=r.target))why.push('Preço '+(r.side==='above'?'≥ ':'≤ ')+eqMoney(r.target));
@@ -79,12 +85,14 @@ function reviewPanel(t){
  const diff=r?.price&&r.isin===s.isin&&s.price?100*(s.price/r.price-1):null;
  return `<section class="reading"><div class="microline">Revisão · ${t}</div><h3>${flags.length?esc(flags.join(' · ')):r?'Acompanhamento ativo':'O que faria você rever a tese?'}</h3>
  ${r?`<p>Desde ${esc(eqDate(r.date))} · ${eqMoney(r.price)} → ${eqMoney(s.price)} ${eqChange(diff)} · CVM ${esc(r.doc||'—')} → ${esc(b?.doc||'—')}</p>`:''}
+ ${observed[t]?`<p>${changesFor(t).rows.join('<br>')}</p>`:''}
+ ${d?.notes?.invalidation?`<p>Critério de invalidação · ${esc(d.notes.invalidation)}</p>`:''}
  ${d?.notes?.hypothesis?`<p>Hipótese salva · ${esc(d.notes.hypothesis)}</p>`:''}
  <div class="eq-controls"><select id="rule-side" aria-label="Condição"><option value="below">Fechamento ≤ R$</option><option value="above" ${r?.side==='above'?'selected':''}>Fechamento ≥ R$</option></select>
  <input id="rule-price" aria-label="Preço de alerta" inputmode="decimal" placeholder="Preço opcional" value="${r?.target?String(r.target).replace('.',','):''}"></div>
  <textarea id="rule-note" rows="2" maxlength="400" aria-label="Critério de revisão" placeholder="Ex. Conferir se a margem caiu também nos concorrentes.">${esc(r?.note||'')}</textarea>
- <p>Um novo documento da CVM também entra em Revisar. A regra usa o último fechamento oficial e só é verificada neste navegador com o site aberto. Salvar redefine a referência. O alerta de preço permanece enquanto a condição valer.</p>
- <div class="eq-actions"><button class="eq-primary" id="rule-save">${r?'Registrar revisão':'Monitorar '+t}</button>${r?'<button id="rule-delete">Remover regra</button>':''}<button id="to-desk">Abrir tese ↗</button></div><p id="review-message" role="status"></p></section>`;
+ <p>Um novo documento da CVM também entra em Revisar. O prazo da tese é alterado em Minhas teses. A regra usa o último fechamento oficial e só é verificada neste navegador com o site aberto. Salvar redefine a referência. O alerta de preço permanece enquanto a condição valer.</p>
+ <div class="eq-actions"><button class="eq-primary" id="rule-save">${r||observed[t]?'Registrar revisão':'Monitorar '+t}</button>${r?'<button id="rule-delete">Remover regra</button>':''}<button id="to-desk">Abrir tese ↗</button></div><p id="review-message" role="status"></p></section>`;
 }
 function reportPanel(t){
  const i=eqInfo(t),f=fundamentals(t);
@@ -106,10 +114,11 @@ function showReading(t){
  if(get('show-peers'))get('show-peers').onclick=()=>{screenMode='peers';scan={q:'',sector:'',order:'volume',fav:false,page:0};eqHome();document.querySelector('.eq-screen').scrollIntoView()};
  function save(next,msg){
   try{localStorage.setItem(reviewKey,JSON.stringify(next))}catch{get('review-message').textContent='O navegador bloqueou o armazenamento. Não foi salvo.';return}
-  reviews=next;radarTab='watch';eqHome();get('review-message').textContent=msg;
+  if(observed[t]){observed[t].checked=snapshotOf(t);persistObserved()}reviews=next;radarTab='watch';eqHome();get('review-message').textContent=msg;
  }
  if(get('rule-delete'))get('rule-delete').onclick=()=>{let next={...reviews};delete next[t];save(next,'Regra removida.')};
  if(get('rule-save'))get('rule-save').onclick=()=>{
+  if(observed[t]?.asof>eq.asof){get('review-message').textContent='A base local é antiga. Atualize antes de registrar.';return}
   const input=get('rule-price').value.trim(),s=eqStock(t),v=Number(input.replace(',','.'));
   if(input&&(!/^\d+([,.]\d{1,6})?$/.test(input)||v<=0||v>1e7)){get('review-message').textContent='Use um preço positivo, como 32,50.';return}
   save({...reviews,[t]:{price:s.price,date:s.date,isin:s.isin,doc:eqInfo(t).latest?.doc||null,version:eqInfo(t).latest?.v||null,target:v||null,side:get('rule-side').value,note:get('rule-note').value.trim()}},'Regra salva para '+t+'.');
@@ -130,4 +139,57 @@ function exportReading(t){
  for(const a of [t,...peers])notes.push(a+' · '+(eqStock(a).id||'—')+' · '+(eqInfo(a).inputs||[]).map(r=>r.start+' a '+r.end+' #'+r.doc+' v'+r.v).join(' / '));
  notes.push('## Fontes',...Object.values(eq.sources).map(([url,digest])=>url+' · SHA256 '+digest));
  download(t+'-analise-'+eq.days.at(-1)+'.md',notes.join('\n\n').replace(/(Papel \| [^\n]+)\n\n(?=---)/,'$1\n').replace(/^(---\|.+|[A-Z0-9]+ \| .+)\n\n(?=[A-Z0-9]+ \| )/gm,'$1\n'),'text/markdown');
+}
+
+// Keep the previous distinct snapshot visible across reloads of the same session.
+// Acknowledgements are separate from observations. Neither stores free text.
+const observationKey='dsl-last-observation-1';
+let observed={},observationLocal=true;
+try{
+ const data=JSON.parse(localStorage.getItem(observationKey)||'{}');
+ for(const [t,d] of Object.entries(data)){
+  if(eqKey(t)&&d?.last&&[d.last,d.before,d.checked].filter(Boolean).every(x=>
+   (x.date===null||/^\d{8}$/.test(x.date))&&(x.price==null||eqNum(x.price)&&x.price>0)&&
+   (x.profit==null||eqNum(x.profit))&&typeof x.filing==='string'&&typeof x.window==='string'))observed[t]=d;
+ }
+}catch{observationLocal=false}
+function persistObserved(){
+ try{localStorage.setItem(observationKey,JSON.stringify(observed));observationLocal=true}catch{observationLocal=false}
+}
+function snapshotOf(t){
+ const s=eqStock(t),i=eqInfo(t),b=i.latest;
+ return {date:s.date,price:s.price,isin:s.isin,filing:b?b.doc+' v'+b.v:'',window:i.ttm?.end||'',profit:i.ttm?.net??null};
+}
+function trackList(){
+ const names=watchNames();
+ let changed=false;
+ for(const k of Object.keys(observed))if(!names.includes(k)){delete observed[k];changed=true}
+ for(const t of names){
+  const current=snapshotOf(t),o=observed[t];
+  if(!o){observed[t]={asof:eq.asof,last:current,checked:current};changed=true}
+  else if((!o.asof||eq.asof>=o.asof)&&(!o.last.date||current.date>=o.last.date)&&JSON.stringify(o.last)!==JSON.stringify(current)){
+   observed[t]={asof:eq.asof,before:o.last,last:current,checked:o.checked||o.last};changed=true;
+  }
+ }
+ if(changed)persistObserved();
+}
+function changesFor(t){
+ const s=eqStock(t),o=observed[t],base=o?.before,latest=snapshotOf(t),why=reviewReasons(t),rows=[];
+ if(o?.asof>eq.asof)return {t,why,rows:['Atualize a base antes de revisar.']};
+ if(base?.price&&s.price&&base.isin===s.isin&&base.date!==s.date){
+  rows.push(`${eqDate(base.date)} → ${eqDate(s.date)} · ${eqMoney(base.price)} → ${eqMoney(s.price)} ${eqChange((s.price/base.price-1)*100)}`);
+ }else if(!latestTradable(t))rows.push('Sem negócio no último pregão · '+esc(eqStamp(t)));
+ else rows.push('Último pregão · '+eqMoney(s.price)+' '+eqChange(s.change));
+ if(base&&base.filing!==latest.filing)rows.push('CVM '+esc(base.filing||'—')+' → '+esc(latest.filing||'—'));
+ if(base&&eqNum(base.profit)&&eqNum(latest.profit)&&base.profit!==latest.profit)rows.push('Lucro 12m · '+eqCompact(base.profit)+' → '+eqCompact(latest.profit));
+ return {t,why,rows};
+}
+function dailyReview(){
+ trackList();
+ const items=watchNames().map(changesFor).sort((a,b)=>b.why.length-a.why.length||b.rows.length-a.rows.length||Math.abs(eqStock(b.t).change||0)-Math.abs(eqStock(a.t).change||0));
+ if(!items.length)return '<div class="first-watch"><span>☆</span> Marque uma ação com a estrela para ver mudanças de preço e novos balanços a cada visita.</div>';
+ const pending=items.filter(x=>x.why.length).length;
+ return `<section class="daily-review"><div class="eq-row"><h2>Desde a última consulta</h2><small>${items.length} em acompanhamento · ${pending} para revisar</small></div>
+ <div class="review-list">${items.map(({t,rows,why})=>`<button data-review="${t}"><b>${t}</b><span>${rows.join('<br>')}</span><strong>${esc(why.join(' · ')||'Ver tese')} ↗</strong></button>`).join('')}</div>
+ <small>${observationLocal?'Compara as duas últimas bases distintas vistas aqui. Na primeira consulta, usa a variação do pregão.':'Sem acesso ao armazenamento. O histórico desta aba não será preservado.'}</small></section>`;
 }
