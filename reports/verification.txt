@@ -1,0 +1,99 @@
+Decision Systems Lab 0.11 — 2026-12-15
+v24.24.0
+Python 3.12.16
+Version 1.62.0
+ℹ tests 361
+ℹ suites 0
+ℹ pass 361
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1090.627914
+----------------------------------------------------------------------
+Ran 146 tests in 2.399s
+
+OK
+CVM [('2021', 9), ('2022', 9), ('2023', 9), ('2024', 9), ('2025', 9)] SGS 2026-12-14
+chromium
+PASS 36 route and overflow checks across 3 viewports; range and strategy switching in all 3; no browser errors
+chromium PASS 3 viewports: secure-origin fixture, CSP, comparison, pins, JSON, thesis
+firefox
+PASS 36 route and overflow checks across 3 viewports; range and strategy switching in all 3; no browser errors
+firefox PASS 3 viewports: secure-origin fixture, CSP, comparison, pins, JSON, thesis
+webkit
+PASS 36 route and overflow checks across 3 viewports; range and strategy switching in all 3; no browser errors
+webkit PASS 3 viewports: secure-origin fixture, CSP, comparison, pins, JSON, thesis
+Actual loopback HTTP GET: status, export and archive audit agree
+Actual Chromium HTTP: live registry panel and download
+Actual HTTP origin: localStorage survives reload
+Actual HTTP origin: new page hydration, backup and restore
+4 real loopback integration checks passed; no external API calls.
+PASS: /api/health, /api/data-readiness, /api/market agree; no live certification.
+PASS: invalid Host refused.
+overview at 1440px: PASS
+market at 1440px: PASS
+desk at 1440px: PASS
+risk at 1440px: PASS
+atlas at 1440px: PASS
+portfolio at 1440px: PASS
+evidence at 1440px: PASS
+nefin at 1440px: PASS
+veritas at 1440px: PASS
+product at 1440px: PASS
+causal at 1440px: PASS
+execution at 1440px: PASS
+overview at 390px: PASS
+market at 390px: PASS
+desk at 390px: PASS
+risk at 390px: PASS
+atlas at 390px: PASS
+portfolio at 390px: PASS
+evidence at 390px: PASS
+nefin at 390px: PASS
+veritas at 390px: PASS
+product at 390px: PASS
+causal at 390px: PASS
+execution at 390px: PASS
+overview at 1440px: PASS
+market at 1440px: PASS
+desk at 1440px: PASS
+risk at 1440px: PASS
+atlas at 1440px: PASS
+portfolio at 1440px: PASS
+evidence at 1440px: PASS
+nefin at 1440px: PASS
+veritas at 1440px: PASS
+product at 1440px: PASS
+causal at 1440px: PASS
+execution at 1440px: PASS
+overview at 390px: PASS
+market at 390px: PASS
+desk at 390px: PASS
+risk at 390px: PASS
+atlas at 390px: PASS
+portfolio at 390px: PASS
+evidence at 390px: PASS
+nefin at 390px: PASS
+veritas at 390px: PASS
+product at 390px: PASS
+causal at 390px: PASS
+execution at 390px: PASS
+Provider failure: published snapshot and sample retained; no invented prices: PASS
+Browser API fixture: quote replacement, full catalog, filter and pagination: PASS
+Portfolio real-data handoff and explicit synthetic fallback (synthetic integration fixture): PASS
+Atlas dataset gate and explicit synthetic reset (synthetic integration fixture): PASS
+Market to thesis; individual quote failure preserves pinned price: PASS
+Storage contract fixture: hydration in fresh page, JSON backup and restore: PASS (real origin not exercised)
+No uncaught JavaScript errors; no horizontal page overflow.
+10 targeted checks; no uncaught JavaScript errors.
+6 targeted browser checks passed.
+12 targeted v09 browser checks passed.
+16 targeted v0.10 checks passed.
+{
+  "source": "synthetic bundles only",
+  "method": "independent SHA-256 assignment; Python Counter; SciPy brentq inversion of relative entropy",
+  "checks": 16048,
+  "max_abs_error": 1.2490009027033011e-15,
+  "status": "PASS"
+}

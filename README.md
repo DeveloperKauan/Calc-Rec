@@ -1,0 +1,50 @@
+# Decision Systems Lab
+
+[Open the terminal](https://decision-systems-lab.rayo-da-vila-5801.chatgpt.site) · [Evidence and release gates](docs/DELIVERY.md) · [Reproduction guide](START_HERE.md) · [CI](https://github.com/DeveloperKauan/Calc-Rec/actions/workflows/research-ci.yml)
+
+A Brazilian equity research terminal for investigating what would change a decision. The UI is in Brazilian Portuguese. The research code runs independently of the UI. No brokerage connection or investment recommendations.
+
+Press **/**, select **PETR4**, choose **Margem líquida**, and compare with **VALE3**. Expand the source disclosure to inspect the annual accounts behind each observation. Export both series or start a thesis. Pin symbols for the next visit on this browser.
+
+## Four decisions
+
+| Question | Evidence | Decision |
+| --- | --- | --- |
+| Did risk targeting work? | [249 test sessions](reports/observed.json), [calendar](reports/calendar.json), [close reconciliation](reports/reconciliation.json) | Annualized volatility fell from 34.66% to 14.31%. The interval for the mean return difference includes zero. |
+| Should a small LLM answer financial questions? | [Per-question CPU results](reports/model.json) and [official filings](data/public.json) | The validated model answered one of twelve cases. Keep deterministic calculations and explicit abstention. |
+| Can a CTA experiment support rollout? | [Power simulation](reports/power.json), [participant audit](src/experiment-audit.js) | Under the planning assumptions, 6,000 units give about 28% joint success. Reassess traffic before launch. |
+| Should a passive buy replace an immediate order? | [57,515 AMZN events](reports/book.json) | Joining the queue filled just 1.28% on average under conservative assumptions. Marking residual inventory can hide this failure. |
+
+Read [the four studies](docs/STUDIES.md) for estimands, alternatives, negative results and limitations. The original [methods](docs/METHODS.md) and [release history](docs/RELEASE_HISTORY.md) describe earlier experiments.
+
+## Run
+
+Use Python 3.13 and Node.js 22 or newer. The build uses the Python standard library.
+
+```sh
+python tools/build.py
+# Open index.html offline, or run the private collector
+python tools/serve_market.py --open
+```
+
+For a local regression run from a fresh checkout, generate the synthetic test inputs first.
+
+```sh
+python -m pip install -r requirements-research.txt -r requirements-browser.txt
+python -m playwright install --with-deps chromium firefox webkit
+node tools/experiment_audit_demo.js
+node tools/run_demo.js
+npm test
+python -m unittest discover -s tests
+python tests/browser_warm.py
+python tests/browser_daily.py
+```
+
+## Deployment boundary
+
+- **Public** — the only deployed artifact is the static HTML under `dist/`. Script hashes restrict execution. A scheduled GitHub job refreshes the versioned CVM/BCB JSON on weekdays at 11:37 UTC. Reloading the site requests that JSON. Quotes and the catalog use public brapi endpoints directly from the browser. Provider coverage, CORS, cache age and quotas can vary. Read each date.
+- **Private** — a single-user Python service on loopback validates adjusted bars, compounds SGS 11 cash, journals accepted snapshots and serves local research. The browser never receives the provider token. Do not forward this port through an internet proxy. Historical quotes and adjusted prices stay outside Git.
+- **Offline** — bundled disclosures, historical studies and explicit synthetic examples remain usable. The public Atlas simulator starts with synthetic data unless a validated collection or user file is selected. The archived empirical report is available separately inside Atlas.
+- **Storage** — thesis drafts and pins live on the current browser origin. Export before clearing site data. No cross-device synchronization. Public hosting and data providers receive normal HTTP requests. No participant telemetry is enabled.
+
+The previous calculator is preserved on [archive/calculator](https://github.com/DeveloperKauan/Calc-Rec/tree/archive/calculator). The new project retains the repository name requested by its owner.
