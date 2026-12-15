@@ -6,6 +6,12 @@ A Brazilian equity research terminal for investigating what would change a decis
 
 Press **/**, select **PETR4**, choose **Margem**, and compare with **VALE3**. Expand the source disclosure to inspect the annual accounts behind each observation. Export both series or start a thesis. Pin symbols for the next visit on this browser.
 
+## Daily review · 0.13
+
+Open [PETR4](https://decision-systems-lab.rayo-da-vila-5801.chatgpt.site/?acao=PETR4) and choose **Análise**. The terminal compares the 21-session price change with the median change of at least three other issuers in the same B3 segment. Each peer contributes one class, selected by the latest session’s financial turnover. Both endpoints must exist. The selection uses current information and unadjusted prices, so it is descriptive and sensitive to corporate actions. **Explorar** can isolate papers with a falling price and growing accumulated net income versus a positive prior-year base. Different reporting horizons can coexist. Read the dates and original documents before drawing conclusions.
+
+**Alertas e tese** records a reference close, ISIN, document version, optional threshold and review note on this browser. The **Revisar** list includes price conditions at the latest official close, changed documents, ISIN changes and due dates from saved thesis drafts. Saving resets the checkpoint. Reviews are evaluated when the interface renders, including after a new snapshot loads. There is no push delivery, account or background notification service. Personal CSV overlays never trigger a price rule. The analysis download includes sources and comparison inputs, excluding local notes. The comparison JSON remains available for the underlying statements.
+
 ## Brazilian equities
 
 [Open ITUB4](https://decision-systems-lab.rayo-da-vila-5801.chatgpt.site/?acao=ITUB4) or search by ticker, company or CNPJ. The 15 December 2026 release indexed 481 codes, including 434 with trades in the historical window. Compare up to four symbols, inspect annual and trailing statements and export the evidence. A personal price CSV stays in the current tab. [Coverage, calculation rules, known gaps and checks](docs/EQUITIES.md).

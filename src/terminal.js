@@ -9,7 +9,7 @@ const eqCompact=n=>eqNum(n)?'R$ '+new Intl.NumberFormat('pt-BR',{notation:'compa
 const eqChange=n=>eqNum(n)?`<span class="${n<0?'loss':'gain'}">${signed(n,2)}%</span>`:'—';
 const eqClean=v=>String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const eqMatch=(t,q)=>[t,eqStock(t).label,eqInfo(t).name,eqStock(t).id,eqInfo(t).sector].some(v=>v&&eqClean(v).includes(eqClean(q)));
-const eqColors=['#2256ee','#de6016','#00856e','#8d43d6'];
+const eqColors=['#ffb348','#69dbcd','#d49cf9','#fa7485'];
 const eqFields=[
  ['pe','P/L','x'],['pb','P/VP','x'],['roe','ROE','%'],['margin','Margem líquida','%'],
  ['rev','Receita¹'],['net','Lucro líquido'],['owner','Lucro atribuível'],['eps','LPA estimado','R'],['bps','VPA estimado','R'],
@@ -83,10 +83,11 @@ async function publicUpdate(){
   if(!eqValid(v))throw Error();
   syncLabel='Base consultada às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
   if(JSON.stringify(v)!==JSON.stringify(eq)){
+   if(get('company').open||get('rule-note')||get('eq-q')===document.activeElement){syncLabel='Nova base disponível · recarregue após salvar';return}
    eq=v;pins=pins.filter(eqKey);compared=compared.filter(eqKey);
    for(const [t,r] of Object.entries(overlay))if(!eqKey(t)||r.date<eqISO(eqStock(t).date))delete overlay[t];
    if(get('equity-home'))eqHome();
-   if(get('company').open)companyDialog(focusTicker);
+   if(get('company').open)companyDialog(focusTicker,get('company').classList.contains('finding'));
   }
  }catch{syncLabel='Cópia local · atualização indisponível'}
  finally{eqBusy=false;eqStatus()}
@@ -94,17 +95,17 @@ async function publicUpdate(){
 setInterval(publicUpdate,7200000);
 function eqStatus(){if(get('sync'))get('sync').textContent=syncLabel}
 function eqStamp(t){return overlay[t]?'CSV pessoal · '+eqDate(overlay[t].date):eqStock(t).date?'B3 · '+eqDate(eqStock(t).date):'Sem preço na janela'}
-function eqBadge(t){return `<span class="eq-badge" style="background:${['#006553','#224cdb','#642bb5','#143360','#ad3922'][t.charCodeAt(0)%5]}">${t.slice(0,2)}</span>`}
+function eqBadge(t){return `<span class="eq-badge" aria-hidden="true">${t.slice(0,2)}</span>`}
 function eqSpark(t){
  const a=eqStock(t).chart.slice(-22),lo=Math.min(...a),hi=Math.max(...a);
- return `<svg viewBox="0 0 72 30" width="72" height="30" aria-hidden="true"><polyline fill="none" stroke="${a.at(-1)<a[0]?'#cc405b':'#008b70'}" stroke-width="1.8" points="${a.map((v,i)=>i*70/(a.length-1||1)+','+(27-24*(v-lo)/(hi-lo||1))).join(' ')}"/></svg>`;
+ return `<svg viewBox="0 0 72 30" width="72" height="30" aria-hidden="true"><polyline fill="none" stroke="${a.at(-1)<a[0]?'#ff8476':'#73d2aa'}" stroke-width="1.8" points="${a.map((v,i)=>i*70/(a.length-1||1)+','+(27-24*(v-lo)/(hi-lo||1))).join(' ')}"/></svg>`;
 }
 function eqChart(el,tickers){
  const data=tickers.map(t=>{const s=eqStock(t);return new Map(s.chart.map((v,i)=>[s.ticks?.[i]??s.offset+i,v]))});
  const dates=eq.days.map((_,i)=>i).slice(-spanDays-1).filter(i=>data.every(d=>d.has(i)));
  const switcher=`<div class="eq-tabs">${[[21,'1M'],[63,'3M'],[126,'6M'],[252,'1A']].map(([k,n])=>`<button data-span="${k}" aria-pressed="${spanDays===k}">${n}</button>`).join('')}</div>`;
  const many=data.length>1,series=data.map((m,j)=>dates.map(i=>many?100*(m.get(i)/m.get(dates[0])-1):eqStock(tickers[j]).price*m.get(i)/eqStock(tickers[j]).chart.at(-1)));
- const W=Math.max(235,el.clientWidth),H=W<450?190:232,L=2,R=W-62,B=H-25;
+ const W=Math.max(235,el.clientWidth),H=W<450?190:254,L=2,R=W-62,B=H-25;
  const lo=Math.min(...series.flat()),hi=Math.max(...series.flat()),pad=(hi-lo)*.1||1;
  const x=i=>L+(dates[i]-dates[0])/(dates.at(-1)-dates[0])*(R-L),y=v=>10+(hi+pad-v)/(hi-lo+2*pad)*(B-10);
  const label=v=>fmt(v,2)+(many?'%':''),date=i=>eqDate(eq.days[dates[i]]).slice(0,5);
@@ -113,11 +114,14 @@ function eqChart(el,tickers){
  el.querySelectorAll('[data-span]').forEach(b=>b.onclick=()=>{spanDays=+b.dataset.span;eqChart(el,tickers)});
  if(dates.length<2){el.insertAdjacentHTML('beforeend','<p>Sem dois pregões em comum nesta janela. Amplie o período ou troque o papel.</p>');return}
  const ticks=W<450?3:6;
+ const rule=reviews[tickers[0]],target=rule?.target;
+ const mark=!many&&target&&rule.isin===eqStock(tickers[0]).isin&&y(target)>=10&&y(target)<=B;
  el.insertAdjacentHTML('beforeend',`<div class="eq-plot"><svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="${many?'Variação percentual':'Fechamento aproximado em reais'}. Use as setas para ler os valores.">
- <defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#3066ff" stop-opacity=".2"/><stop offset="1" stop-color="#3066ff" stop-opacity=".01"/></linearGradient></defs>
- ${Array.from({length:5},(_,i)=>{let v=lo-pad+(hi-lo+2*pad)*i/4;return `<path d="M0 ${y(v)}H${R}" stroke="#e4eaf3" stroke-dasharray="3 3"/><text x="${W-1}" y="${y(v)+4}" text-anchor="end">${label(v)}</text>`}).join('')}
- ${series.map((a,j)=>{let line=a.map((v,i)=>x(i)+','+y(v)).join(' ');return `${many?'':`<polygon points="${L},${B} ${line} ${R},${B}" fill="url(#${id})"/>`}<polyline points="${line}" stroke="${eqColors[j]}" stroke-width="2.2" fill="none" stroke-linejoin="round"/><circle cx="${R}" cy="${y(a.at(-1))}" r="4" fill="${eqColors[j]}"/>`}).join('')}
+ <defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffa530" stop-opacity=".2"/><stop offset="1" stop-color="#ffa530" stop-opacity=".01"/></linearGradient></defs>
+ ${Array.from({length:5},(_,i)=>{let v=lo-pad+(hi-lo+2*pad)*i/4;return `<path d="M0 ${y(v)}H${R}" stroke="#3d3a34" stroke-dasharray="3 3"/><text x="${W-1}" y="${y(v)+4}" text-anchor="end">${label(v)}</text>`}).join('')}
+ ${series.map((a,j)=>{let line=a.map((v,i)=>x(i)+','+y(v)).join(' ');return `${many?'':`<polygon points="${L},${B} ${line} ${R},${B}" fill="url(#${id})"/>`}<polyline points="${line}" stroke="${eqColors[j]}" stroke-width="2.5" fill="none" stroke-linejoin="round"/><circle cx="${R}" cy="${y(a.at(-1))}" r="4" fill="${eqColors[j]}"/>`}).join('')}
  ${Array.from({length:Math.min(dates.length,ticks)},(_,k)=>Math.round((dates.length-1)*k/(Math.min(dates.length,ticks)-1))).map(i=>`<text x="${x(i)}" text-anchor="${i?'middle':'start'}" y="${H-3}">${date(i)}</text>`).join('')}
+ ${mark?`<path d="M0 ${y(target)}H${R}" stroke="#81dbc9" stroke-dasharray="4 3"/><text x="7" y="${y(target)-4}" style="fill:#81dbc9">Alerta ${fmt(target,2)}</text>`:''}
  <line y1="0" y2="${B}" stroke="#617190" opacity="0"/></svg><output hidden></output></div><small>${dates.length} pregões${many?' em comum · base 0%':' · preço aproximado em R$'} · sem ajuste por proventos ou desdobramentos</small>`);
  const plot=el.querySelector('.eq-plot'),tip=plot.querySelector('output'),bar=plot.querySelector('line');let cursor=dates.length-1;
  function inspect(i){
@@ -140,20 +144,19 @@ function eqSelect(t){
 function updateOverview(){if(get('equity-home')&&!get('open-company'))eqHome();quoteNote()}
 function eqHome(){
  const el=get('equity-home'),t=focusTicker,s=eqStock(t),i=eqInfo(t),f=fundamentals(t);
- const tape=[...new Set([...pins,'PETR4','VALE3','ITUB4','WEGE3','BBAS3','B3SA3','PRIO3','ABEV3'])].filter(eqKey);
  const sectors=[...new Set(Object.values(eq.issuers).map(i=>i.sector).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
- el.innerHTML=`<div class="eq-row eq-head"><h1>Ações brasileiras</h1><button id="open-company"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="8" cy="8" r="6"/><path d="M13 13L18 18"/></svg>Buscar empresa ou ticker <kbd>/</kbd></button><button id="eq-refresh" title="Atualizar a base">↻ &nbsp; Atualizar</button></div>
- <div class="eq-row eq-meta"><span>Fechamento B3 · ${eqDate(eq.days.at(-1))} &nbsp; / &nbsp; ${Object.keys(eq.issuers).length} emissores</span><span id="sync" role="status"></span></div>
- <div class="tape">${tape.map(k=>`<button data-stock="${k}" aria-pressed="${t===k}"><span><b>${pins.includes(k)?'★ ':''}${k}</b>${eqChange(fundamentals(k).change)}</span>${eqSpark(k)}</button>`).join('')}</div>
- <div class="eq-grid"><section class="eq-card"><div class="eq-row"><div class="eq-id">${eqBadge(t)}<div><h2>${t}</h2><small>${esc(s.label)} · ${esc(s.kind)}</small></div></div>
+ el.innerHTML=`<div class="eq-row eq-head"><h1>Mercado <em>/</em> B3</h1><button id="open-company"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="8" cy="8" r="6"/><path d="M13 13L18 18"/></svg>Buscar ação, empresa ou CNPJ <kbd>/</kbd></button><button id="eq-refresh" title="Atualizar a base">↻ &nbsp; Atualizar</button></div>
+ ${marketBar()}
+ <div class="eq-grid"><section class="eq-card main-chart"><div class="eq-row"><div class="eq-id">${eqBadge(t)}<div><h2>${t}</h2><small>${esc(s.label)} · ${esc(s.kind)}</small></div></div>
  <div class="eq-actions"><button id="eq-pin" aria-label="Favoritar ${t}" aria-pressed="${pins.includes(t)}">${pins.includes(t)?'★':'☆'}</button><button class="eq-primary" id="eq-compare">＋ Comparar</button></div></div>
  <div class="eq-price">${eqMoney(f.price)} ${eqChange(f.change)} <small>${esc(eqStamp(t))}</small></div>
- <small hidden id="eq-extra"></small><div id="eq-main-chart"></div></section>
- <section class="eq-card eq-summary"><h2>Fundamentos</h2><small>${i.latest?eqDate(i.latest.end)+' · '+(i.ttm?'Últimos 12 meses':'Balanço disponível'):'Sem balanço vinculado'}</small>
- <div class="eq-metrics">${eqFields.slice(0,8).map(([k,l,u])=>`<div><small>${l}</small><strong>${eqFormat(f[k],u)}</strong></div>`).join('')}</div>
- <small>${esc(i.sector||'Segmento indisponível')}</small><button id="eq-detail">Indicadores e balanços ↗</button></section></div>
+ <small hidden id="eq-extra"></small><div id="eq-main-chart"></div>
+ <div class="eq-metrics">${eqFields.slice(0,4).map(([k,l,u])=>`<div><small>${l}</small><strong>${eqFormat(f[k],u)}</strong></div>`).join('')}</div>
+ <div class="quick"><button data-jump="read">Análise ↓</button><button data-jump="reports">Balanços ↓</button><button data-jump="review">${reviews[t]?'Minha regra':'Criar alerta'} ↓</button><button id="jump-screen">Explorar ↓</button></div></section>
+ ${watchPanel(t)}</div>
+ <section id="reading" class="eq-card"></section>
  <section class="eq-card eq-screen"><div class="eq-row"><h2>Explorar ações <small id="eq-count"></small></h2><div class="eq-actions"><button id="eq-fav" aria-pressed="${scan.fav}">☆ Favoritas</button><button id="eq-csv">Exportar CSV ↓</button></div></div>
- <div class="eq-controls"><input type="search" id="eq-q" aria-label="Filtrar ações" placeholder="Ticker, empresa ou CNPJ" value="${esc(scan.q)}"><select id="eq-sector" aria-label="Setor"><option value="">Todos os segmentos</option>${sectors.map(a=>`<option${scan.sector===a?' selected':''}>${esc(a)}</option>`).join('')}</select>
+ <div class="watch-nav">${[['all','Todos'],['peers','Pares de '+t],['profit','Lucro em alta'],['diverge','Preço em queda + lucro em alta']].map(([v,l])=>`<button data-mode="${v}" aria-pressed="${screenMode===v}">${l}</button>`).join('')}</div><small id="mode-info"></small><div class="eq-controls"><input type="search" id="eq-q" aria-label="Filtrar ações" placeholder="Ticker, empresa ou CNPJ" value="${esc(scan.q)}"><select id="eq-sector" aria-label="Setor"><option value="">Todos os segmentos</option>${sectors.map(a=>`<option${scan.sector===a?' selected':''}>${esc(a)}</option>`).join('')}</select>
  <select id="eq-order" aria-label="Ordenação">${Object.entries({volume:'Maior volume do pregão',ticker:'Ticker A–Z',change:'Maiores altas',loss:'Maiores baixas',pe:'Menor P/L positivo',pb:'Menor P/VP positivo',roe:'Maior ROE',margin:'Maior margem líquida'}).map(([k,n])=>`<option value="${k}"${scan.order===k?' selected':''}>${n}</option>`).join('')}</select></div>
  <div id="eq-results"></div>
  <details><summary>Importar cotações pessoais · CSV ${Object.keys(overlay).length?'('+Object.keys(overlay).length+' em uso)':''}</summary>
@@ -162,9 +165,15 @@ function eqHome(){
  <small>Inclui códigos sem preço e históricos. Volume e variação do último pregão com cotação para cada papel. ¹ Conta 3.01 da DRE. Abra os indicadores para conferir definições.</small></section>`;
  eqStatus();quoteNote();eqChart(get('eq-main-chart'),[t]);
  get('open-company').onclick=()=>companyDialog(t,true);
- get('eq-compare').onclick=get('eq-detail').onclick=()=>companyDialog(t);
+ showReading(t);
+ get('jump-screen').onclick=()=>document.querySelector('.eq-screen').scrollIntoView();
+ el.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{profileTab=b.dataset.jump;showReading(t);get('reading').scrollIntoView()});
+ get('eq-compare').onclick=()=>{peerTicker=segmentPeers(t)[0]||(t==='VALE3'?'PETR4':'VALE3');compared=[];companyDialog(t)};
+ get('add-search').onclick=get('open-company').onclick;
+ el.querySelectorAll('[data-watch]').forEach(b=>b.onclick=()=>{radarTab=b.dataset.watch;eqHome()});
+ el.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{screenMode=b.dataset.mode;scan.page=0;scan.sector='';scan.q='';scan.fav=false;eqHome();document.querySelector('.eq-screen').scrollIntoView()});
  get('eq-refresh').onclick=()=>{publicUpdate();b3Poll(true)};
- el.querySelectorAll('[data-stock]').forEach(b=>b.onclick=()=>eqSelect(b.dataset.stock));
+ el.querySelectorAll('[data-stock]').forEach(b=>b.onclick=()=>{profileTab=radarTab==='flags'?'review':'read';eqSelect(b.dataset.stock);if(innerWidth<=800)document.querySelector(radarTab==='flags'?'#reading':'.main-chart').scrollIntoView()});
  get('eq-pin').onclick=()=>{eqSave(t);eqHome()};
  get('eq-fav').onclick=e=>{scan.fav=!scan.fav;e.currentTarget.setAttribute('aria-pressed',scan.fav);scan.page=0;eqScreen()};
  for(const key of ['q','sector','order'])get('eq-'+key).oninput=e=>{scan[key]=e.target.value;scan.page=0;eqScreen()};
@@ -174,13 +183,20 @@ function eqHome(){
 }
 function eqScreen(){
  const order=scan.order,k=order==='loss'?'change':order,desc=['volume','change','roe','margin'].includes(order);
- const rows=Object.keys(eq.stocks).filter(t=>(!scan.fav||pins.includes(t))&&(!scan.sector||eqInfo(t).sector===scan.sector)&&(!scan.q||eqMatch(t,scan.q))).map(t=>({ticker:t,...fundamentals(t)}));
+ const peers=new Set(segmentPeers(focusTicker));
+ get('mode-info').textContent=screenMode==='all'?'':screenMode==='peers'?'Um papel por emissor do segmento, escolhido pelo maior volume do último pregão.':'Lucro líquido acumulado acima da base positiva do ano anterior, com fechamento no último pregão.'+(screenMode==='diverge'?' Preço bruto em queda em 21 pregões. Confira eventos societários.':'');
+ const eligible=t=>{
+  if(screenMode==='all')return true;
+  if(screenMode==='peers')return peers.has(t);
+  return latestTradable(t)&&latestGrowth(t,'net')?.growth>0&&(screenMode!=='diverge'||sessionReturn(t,21)<0);
+ };
+ const rows=Object.keys(eq.stocks).filter(t=>eligible(t)&&(!scan.fav||pins.includes(t))&&(!scan.sector||eqInfo(t).sector===scan.sector)&&(!scan.q||eqMatch(t,scan.q))).map(t=>({ticker:t,...fundamentals(t)}));
  const value=r=>['volume','change'].includes(k)&&eqStock(r.ticker).date!==eq.days.at(-1)?null:r[k];
  rows.sort((a,b)=>k==='ticker'?a.ticker.localeCompare(b.ticker):Number(eqNum(value(b)))-Number(eqNum(value(a)))||(value(a)-value(b))*(desc?-1:1)||a.ticker.localeCompare(b.ticker));
  const pages=Math.max(1,Math.ceil(rows.length/12));
  scan.page=Math.min(scan.page,pages-1);get('eq-count').textContent=rows.length+' papéis';
- get('eq-results').innerHTML=`<div class="eq-scroll"><table><thead><tr><th>Ativo</th><th>Preço</th><th>Variação</th><th>P/L</th><th>P/VP</th><th>ROE</th><th>Vol. financeiro</th><th></th></tr></thead><tbody>${rows.slice(scan.page*12,scan.page*12+12).map(r=>{
- const t=r.ticker;return `<tr><td><button data-load="${t}">${eqBadge(t)}<span>${t}<small>${esc(eqStock(t).label)}</small></span></button></td><td>${eqMoney(r.price)}<small>${esc(eqStamp(t))}</small></td><td>${eqChange(r.change)}</td><td>${fmt(r.pe)}</td><td>${fmt(r.pb)}</td><td>${pct(r.roe,2)}</td><td>${eqCompact(r.volume)}</td><td><button data-versus="${t}">${t===focusTicker?'Abrir':'Comparar'}</button></td></tr>`}).join('')}</tbody></table></div>${rows.length?'':'<p>Nenhum papel encontrado. Revise o segmento ou os favoritos.</p>'}<div class="eq-row eq-pager"><button id="eq-prev" ${scan.page?'':'disabled'}>← Anterior</button>${scan.page+1} de ${pages}<button id="eq-next" ${scan.page+1<pages?'':'disabled'}>Próxima →</button></div>`;
+ get('eq-results').innerHTML=`<div class="eq-scroll"><table><thead><tr><th>Ativo</th><th>Preço</th><th>Dia</th><th>21 pregões</th><th>Lucro a/a</th><th>P/L</th><th>P/VP</th><th>ROE</th><th>Vol. financeiro</th><th></th></tr></thead><tbody>${rows.slice(scan.page*12,scan.page*12+12).map(r=>{
+ const t=r.ticker;return `<tr><td><button data-load="${t}">${eqBadge(t)}<span>${t}<small>${esc(eqStock(t).label)}</small></span></button></td><td>${eqMoney(r.price)}<small>${esc(eqStamp(t))}</small></td><td>${eqChange(r.change)}</td><td>${pct(sessionReturn(t,21),1)}</td><td>${pct(latestGrowth(t,"net")?.growth,1)}</td><td>${fmt(r.pe)}</td><td>${fmt(r.pb)}</td><td>${pct(r.roe,2)}</td><td>${eqCompact(r.volume)}</td><td><button data-versus="${t}">${t===focusTicker?'Abrir':'Comparar'}</button></td></tr>`}).join('')}</tbody></table></div>${rows.length?'':'<p>Nenhum papel encontrado. Revise o segmento ou os favoritos.</p>'}<div class="eq-row eq-pager"><button id="eq-prev" ${scan.page?'':'disabled'}>← Anterior</button>${scan.page+1} de ${pages}<button id="eq-next" ${scan.page+1<pages?'':'disabled'}>Próxima →</button></div>`;
  const top=()=>document.querySelector('.eq-screen').scrollIntoView({block:'start'});
  get('eq-prev').onclick=()=>{scan.page--;eqScreen();top()};get('eq-next').onclick=()=>{scan.page++;eqScreen();top()};
  document.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{eqSelect(b.dataset.load);window.scrollTo(0,0)});
@@ -196,13 +212,13 @@ function eqAnnual(ts){
 }
 function companyDialog(t,search=false){
  const box=get('company');
- if(t!==focusTicker)eqSelect(t);
+ if(t!==focusTicker){profileTab='read';peerTicker=segmentPeers(t)[0]||(t==='VALE3'?'PETR4':'VALE3');eqSelect(t)}
  if(peerTicker===t||!eqKey(peerTicker))peerTicker=t==='VALE3'?'PETR4':'VALE3';
  compared=compared.filter(a=>a!==peerTicker&&a!==t);
  const ts=[t,peerTicker,...compared],options=Object.keys(eq.stocks).filter(a=>!ts.includes(a)).map(a=>`<option value="${a}">${a} · ${esc(eqStock(a).label)}</option>`).join('');
  const data=ts.map(fundamentals),pin=pins.includes(t);
  box.innerHTML=`<div class="eq-row"><input type="search" id="ticker-search" placeholder="Buscar por empresa, ticker ou CNPJ" aria-label="Pesquisar empresa" autocomplete="off"><button id="close-company" aria-label="Fechar">×</button></div><div id="matches"></div>
- <div class="eq-row"><h2>${t}</h2><button id="pin" aria-pressed="${pin}">${pin?'★ Favorita':'☆ Favoritar'}</button></div><small>${esc(eqInfo(t).name||eqStock(t).label)} · ${esc(eqInfo(t).sector)}</small>
+ <div class="eq-row"><h2>${t}</h2><button id="solo">Abrir ação ↗</button><button id="pin" aria-pressed="${pin}">${pin?'★ Favorita':'☆ Favoritar'}</button></div><small>${esc(eqInfo(t).name||eqStock(t).label)} · ${esc(eqInfo(t).sector)}</small>
  <div class="eq-controls"><select id="peer" aria-label="Comparar com"><option value="${peerTicker}">${peerTicker} · ${esc(eqStock(peerTicker).label)}</option>${options}</select>${ts.length<4?`<select id="eq-add" aria-label="Adicionar ativo"><option value="">＋ Adicionar ativo</option>${options}</select>`:''}${compared.map(a=>`<button data-remove="${a}">${a} ×</button>`).join('')}</div>
  <div id="eq-peer-chart"></div>
  <div class="eq-actions eq-pad"><button id="thesis">Criar ou abrir tese ↗</button><button id="company-export">Exportar JSON</button></div>
@@ -214,6 +230,12 @@ function companyDialog(t,search=false){
  ${ts.map(a=>{let i=eqInfo(a);return `<p>${a} · CNPJ ${esc(eqStock(a).id||'não confirmado')} · ${i.latest?.scope==='con'?'Consolidado':i.latest?'Individual':'Sem demonstrativo'} · ${esc(i.latest?.line)}<br>${(i.inputs||[i.latest].filter(Boolean)).map(r=>`<a target="_blank" rel="noopener" href="https://www.rad.cvm.gov.br/ENET/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=${Number(r.doc)}&amp;CodigoTipoInstituicao=1">${esc(r.end)} · doc. ${Number(r.doc)} v${Number(r.v)}</a>`).join(' / ')}</p>`}).join('')}</details>
  <h3>Resultados anuais</h3>${eqAnnual(ts)}<small>Exercícios encerrados no ano indicado. Confira as datas e o escopo de cada DFP no JSON.</small>`;
  if(!box.open){box.showModal();box.scrollTop=0}
+ box.classList.toggle('finding',search);
+ if(search)get('thesis').textContent='Abrir tese · '+t+' ↗';
+ if(search){
+  get('matches').innerHTML='<small>Pesquisar na B3 · '+Object.keys(eq.stocks).length+' códigos</small>'+[...new Set([...watchNames(),t,'PETR4','ITUB4','WEGE3','BBAS3','VALE3'])].slice(0,7).map(a=>`<button data-pick="${a}"><b>${a}</b> ${esc(eqStock(a).label)} · ${eqMoney(eqStock(a).price)}</button>`).join('');
+  box.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>companyDialog(b.dataset.pick))
+ }
  eqChart(get('eq-peer-chart'),ts);
  const input=get('ticker-search');
  input.oninput=()=>{
@@ -223,6 +245,7 @@ function companyDialog(t,search=false){
  };
  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();get('matches').querySelector('button')?.click()}};
  get('close-company').onclick=()=>box.close();
+ get('solo').onclick=()=>{box.close();location.hash='overview';window.scrollTo(0,0)};
  get('peer').onchange=e=>{peerTicker=e.target.value;companyDialog(t)};
  if(get('eq-add'))get('eq-add').onchange=e=>{if(e.target.value)compared.push(e.target.value);companyDialog(t)};
  box.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{compared=compared.filter(a=>a!==b.dataset.remove);companyDialog(t)});
@@ -231,7 +254,7 @@ function companyDialog(t,search=false){
  get('company-export').onclick=()=>download(ts.join('-')+'.json',JSON.stringify({asof:eq.asof,sources:eq.sources,days:eq.days,assets:ts.map((ticker,j)=>({ticker,stock:eqStock(ticker),personal:overlay[ticker],issuer:eqInfo(ticker),metrics:data[j]}))},null,2));
  get('thesis').onclick=()=>{box.close();if(lastPage==='desk')deskLoadTicker(t);else{deskTicker=t;location.hash='desk'}};
  if(search)input.focus();else get('close-company').focus();
- box.onclose=()=>{if(get('equity-home')&&get('open-company'))get('open-company').focus({preventScroll:true})};
+ box.onclose=()=>{box.classList.remove('finding');if(get('equity-home')&&get('open-company'))get('open-company').focus({preventScroll:true})};
 }
 document.addEventListener('keydown',e=>{
  if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.target.matches('input,textarea,select,[contenteditable]')&&!get('company').open){
