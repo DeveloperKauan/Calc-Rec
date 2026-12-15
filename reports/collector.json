@@ -1,0 +1,39 @@
+{
+  "status": {
+    "catalog_error": null,
+    "history_attempt_at": "2026-12-15T13:53:28.055711+00:00",
+    "history_errors": {},
+    "quote_attempt_at": "2026-12-15T13:53:01.280247+00:00",
+    "quote_errors": {},
+    "research_error": null,
+    "research_status": "Dataset ajustado e alinhado; pronto para pesquisa exploratória",
+    "research_success_at": "2026-12-15T13:54:09.164370+00:00"
+  },
+  "audit": {
+    "retained": 1,
+    "limit": 64,
+    "attempts": [
+      {
+        "id": 1,
+        "at": "2026-12-15T13:54:09.173263+00:00",
+        "sha256": "547f4f1a1556ae95bc0895bb4f3bcda73cffdc244d319af58eeae4f487a429b4",
+        "catalog_complete": true,
+        "catalog_count": 2317,
+        "catalog_error": false,
+        "histories": {
+          "ITUB4": 1246,
+          "MGLU3": 1246,
+          "PETR4": 1246,
+          "VALE3": 1246
+        },
+        "history_errors": 0,
+        "quote_count": 10,
+        "quote_errors": 0,
+        "research_end": "2026-12-11",
+        "research_error": false,
+        "research_hash": "09ba260c7d36e9c3eea9f6c9989ee31d0000009f0d693f2ec20b5d39c1b455a5",
+        "research_rows": 1245
+      }
+    ]
+  }
+}
