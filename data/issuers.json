@@ -1,0 +1,2270 @@
+{
+ "2WAV": [
+  "08773135000100",
+  "Não Classificado"
+ ],
+ "AALM": [
+  "08213823000107",
+  "Minerais Metálicos"
+ ],
+ "AALR": [
+  "42771949000135",
+  "Serv.Méd.Hospit..Análises e Diagnósticos"
+ ],
+ "ABCB": [
+  "28195667000106",
+  "Bancos"
+ ],
+ "ABEV": [
+  "07526557000100",
+  "Cervejas e Refrigerantes"
+ ],
+ "ACOV": [
+  "07636657000199",
+  "Não Classificados"
+ ],
+ "ADPA": [
+  "61067901000195",
+  "Água e Saneamento"
+ ],
+ "ADPD": [
+  "61067904000129",
+  "Água e Saneamento"
+ ],
+ "ADPS": [
+  "61067902000130",
+  "Água e Saneamento"
+ ],
+ "AEEP": [
+  "24624551000194",
+  "Não Classificado"
+ ],
+ "AEGE": [
+  "15385166000140",
+  "Água e Saneamento"
+ ],
+ "AEGP": [
+  "08827501000158",
+  "Não Classificado"
+ ],
+ "AERI": [
+  "12528708000107",
+  "Máq. e Equip. Industriais"
+ ],
+ "AESL": [
+  "02016440000162",
+  "Energia Elétrica"
+ ],
+ "AESO": [
+  "00194724000113",
+  "Energia Elétrica"
+ ],
+ "AFLT": [
+  "10338320000100",
+  "Energia Elétrica"
+ ],
+ "AGAU": [
+  "04212396000191",
+  "Computadores e Equipamentos"
+ ],
+ "AGRO": [
+  "07628528000159",
+  "Agricultura"
+ ],
+ "AGRU": [
+  "15578569000106",
+  "Serviços de Apoio e Armazenagem"
+ ],
+ "AGXY": [
+  "21240146000184",
+  "Agricultura"
+ ],
+ "AHEB": [
+  "62002886000160",
+  "Produção de Eventos e Shows"
+ ],
+ "ALAR": [
+  "23438929000100",
+  "Não Classificados"
+ ],
+ "ALGT": [
+  "71208516000174",
+  "Telecomunicações"
+ ],
+ "ALLD": [
+  "20247322000147",
+  "Eletrodomésticos"
+ ],
+ "ALMC": [
+  "08262121000113",
+  "Siderurgia"
+ ],
+ "ALOS": [
+  "05878397000132",
+  "Exploração de Imóveis"
+ ],
+ "ALPA": [
+  "61079117000105",
+  "Calçados"
+ ],
+ "ALPK": [
+  "60537263000166",
+  "Serviços Diversos"
+ ],
+ "ALTF": [
+  "48344725000719",
+  "Medicamentos e Outros Produtos"
+ ],
+ "ALUP": [
+  "08364948000138",
+  "Energia Elétrica"
+ ],
+ "AMAR": [
+  "61189288000189",
+  "Tecidos. Vestuário e Calçados"
+ ],
+ "AMBP": [
+  "12648266000124",
+  "Água e Saneamento"
+ ],
+ "AMER": [
+  "00776574000156",
+  "Produtos Diversos"
+ ],
+ "AMOB": [
+  "35654688000108",
+  "Automóveis e Motocicletas"
+ ],
+ "ANHB": [
+  "02451848000162",
+  "Exploração de Rodovias"
+ ],
+ "ANIM": [
+  "09288252000132",
+  "Serviços Educacionais"
+ ],
+ "APFD": [
+  "09326342000170",
+  "Não Classificados"
+ ],
+ "APFL": [
+  "09324949000111",
+  "Transporte Rodoviário"
+ ],
+ "APPS": [
+  "09325109000173",
+  "Não Classificados"
+ ],
+ "APRB": [
+  "09336431000106",
+  "Não Classificados"
+ ],
+ "APTI": [
+  "61156931000178",
+  "Agricultura"
+ ],
+ "ARGV": [
+  "20514590000188",
+  "Energia Elétrica"
+ ],
+ "ARML": [
+  "00242184000104",
+  "Serviços Diversos"
+ ],
+ "ARND": [
+  "14127813000151",
+  "Holdings Diversificadas"
+ ],
+ "ARTR": [
+  "02919555000167",
+  "Exploração de Rodovias"
+ ],
+ "ASAB": [
+  "09359927000197",
+  "Energia Elétrica"
+ ],
+ "ASAI": [
+  "06057223000171",
+  "Alimentos"
+ ],
+ "ASCP": [
+  "10841050000155",
+  "Exploração de Rodovias"
+ ],
+ "ASER": [
+  "45456117000112",
+  "Água e Saneamento"
+ ],
+ "ASSR": [
+  "38286323000166",
+  "Energia Elétrica"
+ ],
+ "ATED": [
+  "23994857000170",
+  "Serviços Educacionais"
+ ],
+ "AUAU": [
+  "53153938000108",
+  "Produtos Diversos"
+ ],
+ "AURE": [
+  "28594234000123",
+  "Energia Elétrica"
+ ],
+ "AVLL": [
+  "16811931000100",
+  "Incorporações"
+ ],
+ "AXIA": [
+  "00001180000126",
+  "Energia Elétrica"
+ ],
+ "AZEV": [
+  "61351532000168",
+  "Construção Pesada"
+ ],
+ "AZTE": [
+  "52017473000103",
+  "Exploração. Refino e Distribuição"
+ ],
+ "AZUL": [
+  "09305994000129",
+  "Transporte Aéreo"
+ ],
+ "AZZA": [
+  "16590234000176",
+  "Tecidos. Vestuário e Calçados"
+ ],
+ "B100": [
+  "52270350000171",
+  "Serviços Diversos"
+ ],
+ "B3SA": [
+  "09346601000125",
+  "Serviços Financeiros Diversos"
+ ],
+ "BALM": [
+  "61374161000130",
+  "Equipamentos"
+ ],
+ "BAUH": [
+  "95426862000197",
+  "Carnes e Derivados"
+ ],
+ "BAZA": [
+  "04902979000144",
+  "Bancos"
+ ],
+ "BBAS": [
+  "00000000000191",
+  "Bancos"
+ ],
+ "BBDC": [
+  "60746948000112",
+  "Bancos"
+ ],
+ "BBML": [
+  "01107327000120",
+  "Serviços Diversos"
+ ],
+ "BBSE": [
+  "17344597000194",
+  "Seguradoras"
+ ],
+ "BDLL": [
+  "60851615000153",
+  "Máq. e Equip. Industriais"
+ ],
+ "BDLS": [
+  "47509120000182",
+  "Soc. Arrendamento Mercantil"
+ ],
+ "BEEF": [
+  "67620377000114",
+  "Carnes e Derivados"
+ ],
+ "BEES": [
+  "28127603000178",
+  "Bancos"
+ ],
+ "BETP": [
+  "02762124000130",
+  "Outros"
+ ],
+ "BFFT": [
+  "24921465000143",
+  "Não Classificados"
+ ],
+ "BGIP": [
+  "13009717000146",
+  "Bancos"
+ ],
+ "BHIA": [
+  "33041260065290",
+  "Eletrodomésticos"
+ ],
+ "BIED": [
+  "45987245000192",
+  "Serviços Educacionais"
+ ],
+ "BIOM": [
+  "04752991000110",
+  "Medicamentos e Outros Produtos"
+ ],
+ "BLAU": [
+  "58430828000160",
+  "Medicamentos e Outros Produtos"
+ ],
+ "BMEB": [
+  "17184037000110",
+  "Bancos"
+ ],
+ "BMGB": [
+  "61186680000174",
+  "Bancos"
+ ],
+ "BMIN": [
+  "34169557000172",
+  "Bancos"
+ ],
+ "BMKS": [
+  "56992423000190",
+  "Bicicletas"
+ ],
+ "BMOB": [
+  "09042817000105",
+  "Programas e Serviços"
+ ],
+ "BNBR": [
+  "07237373000120",
+  "Bancos"
+ ],
+ "BOBR": [
+  "50564053000103",
+  "Produtos de Limpeza"
+ ],
+ "BPAC": [
+  "30306294000145",
+  "Bancos"
+ ],
+ "BPAR": [
+  "04913711000108",
+  "Bancos"
+ ],
+ "BRAP": [
+  "03847461000192",
+  "Minerais Metálicos"
+ ],
+ "BRAV": [
+  "12091809000155",
+  "Exploração. Refino e Distribuição"
+ ],
+ "BRBI": [
+  "10739356000103",
+  "Bancos"
+ ],
+ "BRFS": [
+  "01838723000127",
+  "Carnes e Derivados"
+ ],
+ "BRKM": [
+  "42150391000170",
+  "Petroquímicos"
+ ],
+ "BRKP": [
+  "24396489000120",
+  "Não Classificados"
+ ],
+ "BRML": [
+  "06977745000191",
+  "Exploração de Imóveis"
+ ],
+ "BRQB": [
+  "36542025000164",
+  "Programas e Serviços"
+ ],
+ "BRSR": [
+  "92702067000196",
+  "Bancos"
+ ],
+ "BRST": [
+  "04601397000128",
+  "Telecomunicações"
+ ],
+ "BSLI": [
+  "00000208000100",
+  "Bancos"
+ ],
+ "BTCL": [
+  "14292540000109",
+  "Telecomunicações"
+ ],
+ "BTCO": [
+  "04626426000106",
+  "Não Classificado"
+ ],
+ "BTEL": [
+  "02041460000193",
+  "Não Classificados"
+ ],
+ "BVPL": [
+  "87870952000144",
+  "Não Classificados"
+ ],
+ "CAEC": [
+  "07040108000157",
+  "Não Classificados"
+ ],
+ "CALI": [
+  "61022042000118",
+  "Incorporações"
+ ],
+ "CAMB": [
+  "61088894000108",
+  "Calçados"
+ ],
+ "CAML": [
+  "64904295000103",
+  "Alimentos Diversos"
+ ],
+ "CASH": [
+  "14110585000107",
+  "Programas e Serviços"
+ ],
+ "CASN": [
+  "82508433000117",
+  "Água e Saneamento"
+ ],
+ "CATA": [
+  "19526748000150",
+  "Fios e Tecidos"
+ ],
+ "CBAV": [
+  "61409892000173",
+  "Minerais Metálicos"
+ ],
+ "CBEE": [
+  "33050071000158",
+  "Energia Elétrica"
+ ],
+ "CCLS": [
+  "10319900000150",
+  "Água e Saneamento"
+ ],
+ "CCTY": [
+  "52805925000103",
+  "Incorporações"
+ ],
+ "CEAB": [
+  "45242914000105",
+  "Tecidos. Vestuário e Calçados"
+ ],
+ "CEBR": [
+  "00070698000111",
+  "Energia Elétrica"
+ ],
+ "CEDO": [
+  "17245234000100",
+  "Fios e Tecidos"
+ ],
+ "CEEB": [
+  "15139629000194",
+  "Energia Elétrica"
+ ],
+ "CEED": [
+  "08467115000100",
+  "Energia Elétrica"
+ ],
+ "CEGR": [
+  "33938119000169",
+  "Gás"
+ ],
+ "CEPE": [
+  "10835932000108",
+  "Energia Elétrica"
+ ],
+ "CERR": [
+  "08322396000103",
+  "Não Classificados"
+ ],
+ "CESP": [
+  "60933603000178",
+  "Não Classificados"
+ ],
+ "CGAS": [
+  "61856571000117",
+  "Gás"
+ ],
+ "CGBP": [
+  "07802794000156",
+  "Energia Elétrica"
+ ],
+ "CGEE": [
+  "39881421000104",
+  "Energia Elétrica"
+ ],
+ "CGOS": [
+  "01543032000104",
+  "Não Classificado"
+ ],
+ "CGRA": [
+  "92012467000170",
+  "Tecidos. Vestuário e Calçados"
+ ],
+ "CHSF": [
+  "33541368000116",
+  "Não Classificados"
+ ],
+ "CHTH": [
+  "19014221000147",
+  "Não Classificado"
+ ],
+ "CIEL": [
+  "01027058000191",
+  "Serviços Financeiros Diversos"
+ ],
+ "CLII": [
+  "15114494000102",
+  "Transporte Rodoviário"
+ ],
+ "CLIS": [
+  "43514079000181",
+  "Transporte Hidroviário"
+ ],
+ "CLOR": [
+  "31001230000107",
+  "Não Classificado"
+ ],
+ "CLSC": [
+  "83878892000155",
+  "Energia Elétrica"
+ ],
+ "CMGD": [
+  "06981180000116",
+  "Energia Elétrica"
+ ],
+ "CMGT": [
+  "06981176000158",
+  "Energia Elétrica"
+ ],
+ "CMIG": [
+  "17155730000164",
+  "Energia Elétrica"
+ ],
+ "CMIN": [
+  "08902291000115",
+  "Minerais Metálicos"
+ ],
+ "CMTS": [
+  "27743642000137",
+  "Incorporações"
+ ],
+ "COCE": [
+  "07047251000170",
+  "Energia Elétrica"
+ ],
+ "COGN": [
+  "02800026000140",
+  "Serviços Educacionais"
+ ],
+ "COLN": [
+  "03025305000146",
+  "Exploração de Rodovias"
+ ],
+ "COMA": [
+  "19642306000170",
+  "Exploração de Rodovias"
+ ],
+ "COMR": [
+  "25369840000157",
+  "Energia Elétrica"
+ ],
+ "CONR": [
+  "36146575000164",
+  "Exploração de Rodovias"
+ ],
+ "CPFE": [
+  "02429144000193",
+  "Energia Elétrica"
+ ],
+ "CPFP": [
+  "04172213000151",
+  "Energia Elétrica"
+ ],
+ "CPGT": [
+  "04370282000170",
+  "Não Classificados"
+ ],
+ "CPLD": [
+  "04368898000106",
+  "Energia Elétrica"
+ ],
+ "CPLE": [
+  "76483817000120",
+  "Energia Elétrica"
+ ],
+ "CPRE": [
+  "08439659000150",
+  "Energia Elétrica"
+ ],
+ "CPTE": [
+  "05336882000184",
+  "Energia Elétrica"
+ ],
+ "CPXD": [
+  "10158356000101",
+  "Material de Transporte"
+ ],
+ "CRBD": [
+  "10647979000148",
+  "Exploração de Rodovias"
+ ],
+ "CRCF": [
+  "51742485000120",
+  "Material Rodoviário"
+ ],
+ "CRCG": [
+  "35522178000187",
+  "Securitizadoras de Recebíveis"
+ ],
+ "CRNP": [
+  "49314049000108",
+  "Transporte Rodoviário"
+ ],
+ "CRNS": [
+  "50399553000137",
+  "Não Classificado"
+ ],
+ "CRPG": [
+  "15115504000124",
+  "Químicos Diversos"
+ ],
+ "CRTA": [
+  "19521322000104",
+  "Transporte Rodoviário"
+ ],
+ "CRTE": [
+  "00938574000105",
+  "Exploração de Rodovias"
+ ],
+ "CRTR": [
+  "48127012000108",
+  "Exploração de Rodovias"
+ ],
+ "CSAN": [
+  "50746577000115",
+  "Exploração. Refino e Distribuição"
+ ],
+ "CSED": [
+  "62984091000102",
+  "Serviços Educacionais"
+ ],
+ "CSMG": [
+  "17281106000103",
+  "Água e Saneamento"
+ ],
+ "CSNA": [
+  "33042730000104",
+  "Siderurgia"
+ ],
+ "CSNP": [
+  "19527586000175",
+  "Não Classificado"
+ ],
+ "CSRN": [
+  "08324196000181",
+  "Energia Elétrica"
+ ],
+ "CSRR": [
+  "44319688000142",
+  "Transporte Rodoviário"
+ ],
+ "CSUD": [
+  "01896779000138",
+  "Serviços Financeiros Diversos"
+ ],
+ "CTAX": [
+  "04032433000180",
+  "Serviços Diversos"
+ ],
+ "CTCA": [
+  "06981381000113",
+  "Agricultura"
+ ],
+ "CTEP": [
+  "08845676000198",
+  "Produtos Diversos"
+ ],
+ "CTGE": [
+  "02016507000169",
+  "Energia Elétrica"
+ ],
+ "CTKA": [
+  "82640558000104",
+  "Fios e Tecidos"
+ ],
+ "CTSA": [
+  "21255567000189",
+  "Fios e Tecidos"
+ ],
+ "CURY": [
+  "08797760000183",
+  "Incorporações"
+ ],
+ "CVCB": [
+  "10760260000119",
+  "Viagens e Turismo"
+ ],
+ "CXSE": [
+  "22543331000100",
+  "Seguradoras"
+ ],
+ "CYRE": [
+  "73178600000118",
+  "Incorporações"
+ ],
+ "DASA": [
+  "61486650000183",
+  "Serv.Méd.Hospit..Análises e Diagnósticos"
+ ],
+ "DBEN": [
+  "65654303000173",
+  "Soc. Arrendamento Mercantil"
+ ],
+ "DESK": [
+  "08170849000115",
+  "Telecomunicações"
+ ],
+ "DEXP": [
+  "02193750000152",
+  "Petroquímicos"
+ ],
+ "DIRR": [
+  "16614075000100",
+  "Incorporações"
+ ],
+ "DMRJ": [
+  "35980592000130",
+  "Telecomunicações"
+ ],
+ "DMVF": [
+  "12108897000150",
+  "Medicamentos e Outros Produtos"
+ ],
+ "DOHL": [
+  "84683408000103",
+  "Fios e Tecidos"
+ ],
+ "DOTZ": [
+  "18174270000184",
+  "Programas de Fidelização"
+ ],
+ "DTCY": [
+  "03303999000136",
+  "Serviços Diversos"
+ ],
+ "DXCO": [
+  "97837181000147",
+  "Madeira"
+ ],
+ "EALT": [
+  "82643537000134",
+  "Máq. e Equip. Industriais"
+ ],
+ "EBCL": [
+  "07401436000131",
+  "Madeira"
+ ],
+ "EBEN": [
+  "02302100000106",
+  "Energia Elétrica"
+ ],
+ "ECAR": [
+  "15090690000194",
+  "Não Classificado"
+ ],
+ "ECER": [
+  "35593905000105",
+  "Não Classificados"
+ ],
+ "ECOC": [
+  "15484093000144",
+  "Transporte Rodoviário"
+ ],
+ "ECOM": [
+  "26345998000150",
+  "Programas e Serviços"
+ ],
+ "ECOR": [
+  "04149454000180",
+  "Exploração de Rodovias"
+ ],
+ "ECOV": [
+  "02509491000126",
+  "Exploração de Rodovias"
+ ],
+ "ECPN": [
+  "22163297000149",
+  "Não Classificado"
+ ],
+ "ECRD": [
+  "29884545000190",
+  "Transporte Rodoviário"
+ ],
+ "EDSE": [
+  "06267630000103",
+  "Serviços Educacionais"
+ ],
+ "EEEL": [
+  "92715812000131",
+  "Energia Elétrica"
+ ],
+ "EESG": [
+  "09527023000123",
+  "Não Classificados"
+ ],
+ "EGGY": [
+  "81616807000155",
+  "Agricultura"
+ ],
+ "EGIE": [
+  "02474103000119",
+  "Energia Elétrica"
+ ],
+ "EKTR": [
+  "02328280000197",
+  "Energia Elétrica"
+ ],
+ "ELFA": [
+  "09053134000145",
+  "Medicamentos"
+ ],
+ "ELPL": [
+  "61695227000193",
+  "Energia Elétrica"
+ ],
+ "ELTN": [
+  "00357038000116",
+  "Energia Elétrica"
+ ],
+ "EMAE": [
+  "02302101000142",
+  "Energia Elétrica"
+ ],
+ "EMBJ": [
+  "07689002000189",
+  "Material Aeronáutico e de Defesa"
+ ],
+ "ENER": [
+  "15413826000150",
+  "Energia Elétrica"
+ ],
+ "ENEV": [
+  "04423567000121",
+  "Energia Elétrica"
+ ],
+ "ENGI": [
+  "00864214000106",
+  "Energia Elétrica"
+ ],
+ "ENJG": [
+  "28925264000175",
+  "Não Classificado"
+ ],
+ "ENJU": [
+  "16922038000151",
+  "Programas e Serviços"
+ ],
+ "ENMI": [
+  "28942127000149",
+  "Não Classificado"
+ ],
+ "ENMT": [
+  "03467321000199",
+  "Energia Elétrica"
+ ],
+ "ENSE": [
+  "13017462000163",
+  "Energia Elétrica"
+ ],
+ "ENTV": [
+  "26664057000189",
+  "Não Classificado"
+ ],
+ "EPAR": [
+  "42331462000131",
+  "Holdings Diversificadas"
+ ],
+ "EPOE": [
+  "60978495000150",
+  "Exploração de Rodovias"
+ ],
+ "EPRI": [
+  "51136974000138",
+  "Material Rodoviário"
+ ],
+ "EPRL": [
+  "51137031000120",
+  "Exploração de Rodovias"
+ ],
+ "EPRW": [
+  "58056046000102",
+  "Exploração de Rodovias"
+ ],
+ "EQMA": [
+  "06272793000184",
+  "Energia Elétrica"
+ ],
+ "EQPA": [
+  "04895728000180",
+  "Energia Elétrica"
+ ],
+ "EQTL": [
+  "03220438000173",
+  "Energia Elétrica"
+ ],
+ "EQTR": [
+  "27967244000102",
+  "Não Classificado"
+ ],
+ "ERDV": [
+  "08873873000110",
+  "Exploração de Rodovias"
+ ],
+ "ERPM": [
+  "55231969000165",
+  "Exploração de Rodovias"
+ ],
+ "ESCE": [
+  "28152650000171",
+  "Energia Elétrica"
+ ],
+ "ESPA": [
+  "26659061000159",
+  "Produtos de Uso Pessoal"
+ ],
+ "ESSD": [
+  "07282377000120",
+  "Não Classificado"
+ ],
+ "ESTR": [
+  "61082004000150",
+  "Brinquedos e Jogos"
+ ],
+ "ETEN": [
+  "28201130000101",
+  "Não Classificado"
+ ],
+ "ETER": [
+  "61092037000181",
+  "Produtos para Construção"
+ ],
+ "ETSP": [
+  "26845702000160",
+  "Não Classificado"
+ ],
+ "EUCA": [
+  "56643018000166",
+  "Madeira"
+ ],
+ "EUFA": [
+  "61190096000192",
+  "Medicamentos e Outros Produtos"
+ ],
+ "EVEN": [
+  "43470988000165",
+  "Incorporações"
+ ],
+ "EZTC": [
+  "08312229000173",
+  "Incorporações"
+ ],
+ "FASA": [
+  "00359742000108",
+  "Carnes e Derivados"
+ ],
+ "FENS": [
+  "09257877000137",
+  "Não Classificados"
+ ],
+ "FESA": [
+  "15141799000103",
+  "Siderurgia"
+ ],
+ "FGEN": [
+  "12489315000123",
+  "Energia Elétrica"
+ ],
+ "FHER": [
+  "22266175000188",
+  "Fertilizantes e Defensivos"
+ ],
+ "FIEI": [
+  "07820907000146",
+  "Incorporações"
+ ],
+ "FIGE": [
+  "01548981000179",
+  "Outros Intermediarios Financeiros"
+ ],
+ "FIQE": [
+  "02255187000108",
+  "Telecomunicações"
+ ],
+ "FISI": [
+  "59546515000134",
+  "Tecidos. Vestuário e Calçados"
+ ],
+ "FLCL": [
+  "19527639000158",
+  "Energia Elétrica"
+ ],
+ "FLRY": [
+  "60840055000131",
+  "Serv.Méd.Hospit..Análises e Diagnósticos"
+ ],
+ "FRAS": [
+  "88610126000129",
+  "Material Rodoviário"
+ ],
+ "FRIO": [
+  "04821041000108",
+  "Máq. e Equip. Industriais"
+ ],
+ "FRRN": [
+  "24962466000136",
+  "Transporte Ferroviário"
+ ],
+ "FZRC": [
+  "07823262000103",
+  "Energia Elétrica"
+ ],
+ "GASC": [
+  "02502844000166",
+  "Transporte Ferroviário"
+ ],
+ "GASM": [
+  "22261473000185",
+  "Não Classificados"
+ ],
+ "GEPA": [
+  "02998301000181",
+  "Energia Elétrica"
+ ],
+ "GFSA": [
+  "01545826000107",
+  "Incorporações"
+ ],
+ "GGBR": [
+  "33611500000119",
+  "Siderurgia"
+ ],
+ "GGPS": [
+  "09229201000130",
+  "Serviços Diversos"
+ ],
+ "GMAT": [
+  "24990777000109",
+  "Alimentos"
+ ],
+ "GOAU": [
+  "92690783000109",
+  "Siderurgia"
+ ],
+ "GPAR": [
+  "08560444000193",
+  "Energia Elétrica"
+ ],
+ "GRND": [
+  "89850341000160",
+  "Calçados"
+ ],
+ "GRRB": [
+  "04089570000150",
+  "Não Classificados"
+ ],
+ "GSHC": [
+  "08397078000101",
+  "Não Classificado"
+ ],
+ "GSHP": [
+  "08764621000153",
+  "Exploração de Imóveis"
+ ],
+ "GSTS": [
+  "27157474000106",
+  "Não Classificados"
+ ],
+ "HAGA": [
+  "30540991000166",
+  "Artefatos de Ferro e Aço"
+ ],
+ "HAPV": [
+  "05197443000138",
+  "Serv.Méd.Hospit..Análises e Diagnósticos"
+ ],
+ "HARG": [
+  "18903785000178",
+  "Transporte Rodoviário"
+ ],
+ "HAUS": [
+  "56444250000175",
+  "Não Classificado"
+ ],
+ "HBOR": [
+  "49263189000102",
+  "Incorporações"
+ ],
+ "HBRE": [
+  "14785152000151",
+  "Exploração de Imóveis"
+ ],
+ "HBSA": [
+  "12648327000153",
+  "Transporte Hidroviário"
+ ],
+ "HBTS": [
+  "87762563000103",
+  "Exploração de Imóveis"
+ ],
+ "HCAR": [
+  "25249439000183",
+  "Não Classificados"
+ ],
+ "HETA": [
+  "92749225000163",
+  "Utensílios Domésticos"
+ ],
+ "HGB9": [
+  "27902165000296",
+  "Não Classificado"
+ ],
+ "HMOB": [
+  "40159947000164",
+  "Serviços de Apoio e Armazenagem"
+ ],
+ "HOOT": [
+  "33200049000147",
+  "Hotelaria"
+ ],
+ "HSPA": [
+  "02560878000107",
+  "Não Classificado"
+ ],
+ "HVSP": [
+  "32431519000110",
+  "Energia Elétrica"
+ ],
+ "HYPE": [
+  "02932074000191",
+  "Medicamentos e Outros Produtos"
+ ],
+ "IFCM": [
+  "38456921000136",
+  "Programas e Serviços"
+ ],
+ "IFPT": [
+  "40593395000106",
+  "Não Classificado"
+ ],
+ "IGSN": [
+  "08159965000133",
+  "Água e Saneamento"
+ ],
+ "IGTA": [
+  "51218147000193",
+  "Exploração de Imóveis"
+ ],
+ "IGTI": [
+  "60543816000193",
+  "Exploração de Imóveis"
+ ],
+ "INBD": [
+  "09054385000144",
+  "Não Classificados"
+ ],
+ "INEL": [
+  "35822503000127",
+  "Outros"
+ ],
+ "INEP": [
+  "76627504000106",
+  "Máq. e Equip. Industriais"
+ ],
+ "INNC": [
+  "09611768000176",
+  "Incorporações"
+ ],
+ "INTB": [
+  "82901000000127",
+  "Computadores e Equipamentos"
+ ],
+ "IRBR": [
+  "33376989000191",
+  "Resseguradoras"
+ ],
+ "IRJS": [
+  "42353180000135",
+  "Não Classificados"
+ ],
+ "ISAE": [
+  "02998611000104",
+  "Energia Elétrica"
+ ],
+ "ISPE": [
+  "58070452000120",
+  "Água e Saneamento"
+ ],
+ "ISUL": [
+  "32161500000100",
+  "Não Classificado"
+ ],
+ "ITSA": [
+  "61532644000115",
+  "Holdings Diversificadas"
+ ],
+ "ITUB": [
+  "60872504000123",
+  "Bancos"
+ ],
+ "IVIA": [
+  "03207703000183",
+  "Não Classificados"
+ ],
+ "IVPR": [
+  "03758318000124",
+  "Serviços de Apoio e Armazenagem"
+ ],
+ "JALL": [
+  "02635522000195",
+  "Açucar e Alcool"
+ ],
+ "JFEN": [
+  "33035536000100",
+  "Incorporações"
+ ],
+ "JHSF": [
+  "08294224000165",
+  "Incorporações"
+ ],
+ "JMCD": [
+  "14998371000119",
+  "Alimentos Diversos"
+ ],
+ "JOPA": [
+  "87456562000122",
+  "Alimentos Diversos"
+ ],
+ "JSLG": [
+  "52548435000179",
+  "Transporte Rodoviário"
+ ],
+ "KEPL": [
+  "91983056000169",
+  "Máq. e Equip. Industriais"
+ ],
+ "KLAS": [
+  "09146451000106",
+  "Incorporações"
+ ],
+ "KLBN": [
+  "89637490000145",
+  "Papel e Celulose"
+ ],
+ "KRSA": [
+  "13270520000166",
+  "Serv.Méd.Hospit..Análises e Diagnósticos"
+ ],
+ "LAND": [
+  "40337136000106",
+  "Agricultura"
+ ],
+ "LAVV": [
+  "26462693000128",
+  "Incorporações"
+ ],
+ "LETS": [
+  "00873894000124",
+  "Aluguel de carros"
+ ],
+ "LEVE": [
+  "60476884000187",
+  "Automóveis e Motocicletas"
+ ],
+ "LGTE": [
+  "01917818000136",
+  "Não Classificado"
+ ],
+ "LIGH": [
+  "60444437000146",
+  "Energia Elétrica"
+ ],
+ "LIGT": [
+  "03378521000175",
+  "Energia Elétrica"
+ ],
+ "LJQQ": [
+  "96418264021802",
+  "Produtos Diversos"
+ ],
+ "LLBI": [
+  "16233389000155",
+  "Produtos Diversos"
+ ],
+ "LMED": [
+  "02357251000153",
+  "Equipamentos"
+ ],
+ "LMSA": [
+  "00974211000125",
+  "Transporte Metroviário"
+ ],
+ "LMTP": [
+  "00389481000179",
+  "Não Classificados"
+ ],
+ "LOGG": [
+  "09041168000110",
+  "Exploração de Imóveis"
+ ],
+ "LOGN": [
+  "42278291000124",
+  "Transporte Hidroviário"
+ ],
+ "LPSB": [
+  "08078847000109",
+  "Intermediação Imobiliária"
+ ],
+ "LREN": [
+  "92754738000162",
+  "Tecidos. Vestuário e Calçados"
+ ],
+ "LTEL": [
+  "00743065000127",
+  "Minerais Metálicos"
+ ],
+ "LTLA": [
+  "05495546000184",
+  "Minerais Metálicos"
+ ],
+ "LUPA": [
+  "89463822000112",
+  "Equipamentos e Serviços"
+ ],
+ "LUXM": [
+  "92660570000126",
+  "Transporte Hidroviário"
+ ],
+ "LWSA": [
+  "02351877000152",
+  "Programas e Serviços"
+ ],
+ "LXIN": [
+  "10240186000100",
+  "Não Classificado"
+ ],
+ "MANT": [
+  "09584854000137",
+  "Energia Elétrica"
+ ],
+ "MAPT": [
+  "93828986000173",
+  "Outros"
+ ],
+ "MATD": [
+  "16676520000159",
+  "Serv.Méd.Hospit..Análises e Diagnósticos"
+ ],
+ "MBRF": [
+  "03853896000140",
+  "Carnes e Derivados"
+ ],
+ "MDIA": [
+  "07206816000115",
+  "Alimentos Diversos"
+ ],
+ "MDNE": [
+  "12049631000184",
+  "Incorporações"
+ ],
+ "MDRO": [
+  "13783221000478",
+  "Não Classificados"
+ ],
+ "MEAL": [
+  "17314329000120",
+  "Restaurante e Similares"
+ ],
+ "MELK": [
+  "12181987000177",
+  "Incorporações"
+ ],
+ "MGEL": [
+  "61065298000102",
+  "Artefatos de Ferro e Aço"
+ ],
+ "MGLU": [
+  "47960950000121",
+  "Eletrodomésticos"
+ ],
+ "MILS": [
+  "27093558000115",
+  "Serviços Diversos"
+ ],
+ "MLAS": [
+  "59717553000102",
+  "Computadores e Equipamentos"
+ ],
+ "MMAQ": [
+  "17161241000115",
+  "Material de Transporte"
+ ],
+ "MNDL": [
+  "88610191000154",
+  "Acessórios"
+ ],
+ "MNPR": [
+  "90076886000140",
+  "Carnes e Derivados"
+ ],
+ "MOTV": [
+  "02846056000197",
+  "Exploração de Rodovias"
+ ],
+ "MOVI": [
+  "21314559000166",
+  "Aluguel de carros"
+ ],
+ "MRSA": [
+  "01417222000177",
+  "Transporte Ferroviário"
+ ],
+ "MRVE": [
+  "08343492000120",
+  "Incorporações"
+ ],
+ "MSPA": [
+  "60730348000166",
+  "Papel e Celulose"
+ ],
+ "MSRO": [
+  "08795211000170",
+  "Aluguel de carros"
+ ],
+ "MTRE": [
+  "07882930000165",
+  "Incorporações"
+ ],
+ "MTRJ": [
+  "10324624000118",
+  "Não Classificado"
+ ],
+ "MTRO": [
+  "62070362000106",
+  "Material de Transporte"
+ ],
+ "MTSA": [
+  "86375425000109",
+  "Máq. e Equip. Construção e Agrícolas"
+ ],
+ "MULT": [
+  "07816890000153",
+  "Exploração de Imóveis"
+ ],
+ "MWET": [
+  "84683671000194",
+  "Material Rodoviário"
+ ],
+ "MYPK": [
+  "61156113000175",
+  "Automóveis e Motocicletas"
+ ],
+ "NATU": [
+  "71673990000177",
+  "Produtos de Uso Pessoal"
+ ],
+ "NEMO": [
+  "60651809000105",
+  "Papel e Celulose"
+ ],
+ "NEOE": [
+  "01083200000118",
+  "Energia Elétrica"
+ ],
+ "NEXP": [
+  "08613550000198",
+  "Intermediação Imobiliária"
+ ],
+ "NISS": [
+  "79430682000122",
+  "Não Classificado"
+ ],
+ "NORD": [
+  "60884319000159",
+  "Exploração de Imóveis"
+ ],
+ "NRTB": [
+  "09625321000156",
+  "Energia Elétrica"
+ ],
+ "NTEN": [
+  "12300288000107",
+  "Energia Elétrica"
+ ],
+ "NTSD": [
+  "04992714000184",
+  "Equipamentos e Serviços"
+ ],
+ "NUTR": [
+  "51128999000190",
+  "Fertilizantes e Defensivos"
+ ],
+ "OBAH": [
+  "04972092000122",
+  "Não Classificados"
+ ],
+ "OBTC": [
+  "59693110000129",
+  "Serviços Educacionais"
+ ],
+ "OCEA": [
+  "29980141000108",
+  "Equipamentos e Serviços"
+ ],
+ "ODER": [
+  "97191902000194",
+  "Alimentos Diversos"
+ ],
+ "OFSA": [
+  "20258278000170",
+  "Medicamentos e Outros Produtos"
+ ],
+ "ONCO": [
+  "12104241000402",
+  "Serv.Méd.Hospit..Análises e Diagnósticos"
+ ],
+ "OPCT": [
+  "09114805000130",
+  "Equipamentos e Serviços"
+ ],
+ "OPGM": [
+  "02796775000140",
+  "Outros"
+ ],
+ "OPSE": [
+  "02062747000108",
+  "Outros"
+ ],
+ "OPTS": [
+  "01957772000189",
+  "Outros"
+ ],
+ "ORIG": [
+  "32021201000161",
+  "Equipamentos e Serviços"
+ ],
+ "ORMA": [
+  "03279285000130",
+  "Água e Saneamento"
+ ],
+ "ORVR": [
+  "11421994000136",
+  "Água e Saneamento"
+ ],
+ "OSXB": [
+  "09112685000132",
+  "Equipamentos e Serviços"
+ ],
+ "OVSA": [
+  "75609123000123",
+  "Não Classificados"
+ ],
+ "PALF": [
+  "33050196000188",
+  "Energia Elétrica"
+ ],
+ "PASS": [
+  "21389501000181",
+  "Gás"
+ ],
+ "PATI": [
+  "92693019000189",
+  "Artefatos de Ferro e Aço"
+ ],
+ "PCAR": [
+  "47508411000156",
+  "Alimentos"
+ ],
+ "PCBU": [
+  "96298013000168",
+  "Construção Civil"
+ ],
+ "PCHS": [
+  "38042694000100",
+  "Securitizadoras de Recebíveis"
+ ],
+ "PDGR": [
+  "02950811000189",
+  "Incorporações"
+ ],
+ "PDGS": [
+  "09538973000153",
+  "Securitizadoras de Recebíveis"
+ ],
+ "PDTC": [
+  "02365069000144",
+  "Programas e Serviços"
+ ],
+ "PEAB": [
+  "01938783000111",
+  "Exploração de Imóveis"
+ ],
+ "PETR": [
+  "33000167000101",
+  "Exploração. Refino e Distribuição"
+ ],
+ "PFOR": [
+  "08926302000105",
+  "Exploração. Refino e Distribuição"
+ ],
+ "PFRM": [
+  "45453214000151",
+  "Medicamentos e Outros Produtos"
+ ],
+ "PGMN": [
+  "06626253000151",
+  "Medicamentos e Outros Produtos"
+ ],
+ "PINE": [
+  "62144175000120",
+  "Bancos"
+ ],
+ "PLAS": [
+  "51928174000150",
+  "Automóveis e Motocicletas"
+ ],
+ "PLPL": [
+  "24230275000180",
+  "Incorporações"
+ ],
+ "PLSB": [
+  "09313969000197",
+  "Não Classificados"
+ ],
+ "PMAM": [
+  "60398369000479",
+  "Artefatos de Cobre"
+ ],
+ "PNVL": [
+  "92665611000177",
+  "Medicamentos e Outros Produtos"
+ ],
+ "POMO": [
+  "88611835000129",
+  "Material Rodoviário"
+ ],
+ "POSI": [
+  "81243735000148",
+  "Computadores e Equipamentos"
+ ],
+ "PPAR": [
+  "59789545000171",
+  "Outros"
+ ],
+ "PRBC": [
+  "14388334000199",
+  "Bancos"
+ ],
+ "PRIO": [
+  "10629105000168",
+  "Exploração. Refino e Distribuição"
+ ],
+ "PRLG": [
+  "02382073000110",
+  "Não Classificado"
+ ],
+ "PRMN": [
+  "02291077000193",
+  "Energia Elétrica"
+ ],
+ "PRNR": [
+  "18593815000197",
+  "Serviços Diversos"
+ ],
+ "PRPT": [
+  "02992449000109",
+  "Outros"
+ ],
+ "PSAN": [
+  "44854238000150",
+  "Água e Saneamento"
+ ],
+ "PSSA": [
+  "02149205000169",
+  "Seguradoras"
+ ],
+ "PSVM": [
+  "18494485000182",
+  "Serviços de Apoio e Armazenagem"
+ ],
+ "PTBL": [
+  "83475913000191",
+  "Produtos para Construção"
+ ],
+ "PTCA": [
+  "08574411000100",
+  "Máq. e Equip. Industriais"
+ ],
+ "PTMA": [
+  "23236821000127",
+  "Não Classificado"
+ ],
+ "PTNT": [
+  "88613658000110",
+  "Fios e Tecidos"
+ ],
+ "QUAL": [
+  "11992680000193",
+  "Serv.Méd.Hospit..Análises e Diagnósticos"
+ ],
+ "QUSW": [
+  "35791391000194",
+  "Programas e Serviços"
+ ],
+ "QVQP": [
+  "01851771000155",
+  "Outros"
+ ],
+ "RADL": [
+  "61585865000151",
+  "Medicamentos e Outros Produtos"
+ ],
+ "RAIL": [
+  "02387241000160",
+  "Transporte Ferroviário"
+ ],
+ "RAIZ": [
+  "33453598000123",
+  "Exploração. Refino e Distribuição"
+ ],
+ "RANI": [
+  "92791243000103",
+  "Embalagens"
+ ],
+ "RAPT": [
+  "89086144000116",
+  "Material Rodoviário"
+ ],
+ "RBNS": [
+  "59981829000165",
+  "Material de Transporte"
+ ],
+ "RCSL": [
+  "91333666000117",
+  "Material Rodoviário"
+ ],
+ "RDOR": [
+  "06047087000139",
+  "Serv.Méd.Hospit..Análises e Diagnósticos"
+ ],
+ "RDSM": [
+  "48127008000140",
+  "Não Classificado"
+ ],
+ "RDVI": [
+  "08822767000108",
+  "Não Classificado"
+ ],
+ "RDVT": [
+  "10678505000163",
+  "Exploração de Rodovias"
+ ],
+ "RECV": [
+  "03342704000130",
+  "Exploração. Refino e Distribuição"
+ ],
+ "REDE": [
+  "61584140000149",
+  "Energia Elétrica"
+ ],
+ "RENT": [
+  "16670085000155",
+  "Aluguel de carros"
+ ],
+ "RESA": [
+  "08070508000178",
+  "Açucar e Alcool"
+ ],
+ "RIAA": [
+  "08402943000152",
+  "Tecidos. Vestuário e Calçados"
+ ],
+ "RIPR": [
+  "23096269000119",
+  "Não Classificado"
+ ],
+ "RIS4": [
+  "42644220000106",
+  "Não Classificados"
+ ],
+ "RISP": [
+  "42310775000103",
+  "Não Classificados"
+ ],
+ "RLMS": [
+  "48851242000115",
+  "Exploração de Rodovias"
+ ],
+ "RMCE": [
+  "33572408000197",
+  "Transporte Ferroviário"
+ ],
+ "RMGG": [
+  "19208022000170",
+  "Não Classificado"
+ ],
+ "RMSA": [
+  "39580673000101",
+  "Água e Saneamento"
+ ],
+ "RNEW": [
+  "08534605000174",
+  "Energia Elétrica"
+ ],
+ "RODB": [
+  "41508382000146",
+  "Transporte Rodoviário"
+ ],
+ "ROMI": [
+  "56720428000163",
+  "Máq. e Equip. Industriais"
+ ],
+ "RPAD": [
+  "17167396000169",
+  "Bancos"
+ ],
+ "RPTA": [
+  "10531501000158",
+  "Exploração de Rodovias"
+ ],
+ "RSAN": [
+  "92802784000190",
+  "Não Classificados"
+ ],
+ "RSID": [
+  "61065751000180",
+  "Incorporações"
+ ],
+ "RSUL": [
+  "85778074000106",
+  "Material Rodoviário"
+ ],
+ "RVEE": [
+  "52841191000118",
+  "Produção de Eventos e Shows"
+ ],
+ "SABP": [
+  "42292007000174",
+  "Não Classificado"
+ ],
+ "SAEL": [
+  "09095183000140",
+  "Não Classificados"
+ ],
+ "SALT": [
+  "17765891000170",
+  "Serviços Educacionais"
+ ],
+ "SANB": [
+  "90400888000142",
+  "Bancos"
+ ],
+ "SAPR": [
+  "76484013000145",
+  "Água e Saneamento"
+ ],
+ "SAUD": [
+  "58119199000151",
+  "Serv.Méd.Hospit..Análises e Diagnósticos"
+ ],
+ "SBFC": [
+  "06347409000165",
+  "Tecidos. Vestuário e Calçados"
+ ],
+ "SBFG": [
+  "13217485000111",
+  "Produtos Diversos"
+ ],
+ "SBSP": [
+  "43776517000180",
+  "Água e Saneamento"
+ ],
+ "SCAR": [
+  "29780061000109",
+  "Exploração de Imóveis"
+ ],
+ "SCCC": [
+  "27137879000174",
+  "Securitizadoras de Recebíveis"
+ ],
+ "SEER": [
+  "04986320000113",
+  "Serviços Educacionais"
+ ],
+ "SEGE": [
+  "09149503000106",
+  "Energia Elétrica"
+ ],
+ "SEQL": [
+  "01599101000193",
+  "Transporte Rodoviário"
+ ],
+ "SHUL": [
+  "84693183000168",
+  "Motores . Compressores e Outros"
+ ],
+ "SIMH": [
+  "07415333000120",
+  "Holdings Diversificadas"
+ ],
+ "SLCE": [
+  "89096457000155",
+  "Agricultura"
+ ],
+ "SMFT": [
+  "07594978000178",
+  "Atividades Esportivas"
+ ],
+ "SMTO": [
+  "51466860000156",
+  "Açucar e Alcool"
+ ],
+ "SNBP": [
+  "73903718000161",
+  "Não Classificado"
+ ],
+ "SNGO": [
+  "01616929000102",
+  "Não Classificado"
+ ],
+ "SNSY": [
+  "14807945000124",
+  "Materiais Diversos"
+ ],
+ "SOJA": [
+  "10807374000177",
+  "Agricultura"
+ ],
+ "SOND": [
+  "33386210000119",
+  "Engenharia Consultiva"
+ ],
+ "SPRZ": [
+  "20514555000169",
+  "Energia Elétrica"
+ ],
+ "SRNA": [
+  "42500384000151",
+  "Energia Elétrica"
+ ],
+ "STBP": [
+  "02762121000104",
+  "Serviços de Apoio e Armazenagem"
+ ],
+ "SUMI": [
+  "07714104000107",
+  "Telecomunicações"
+ ],
+ "SUZB": [
+  "16404287000155",
+  "Papel e Celulose"
+ ],
+ "SVEA": [
+  "40263170000183",
+  "Não Classificados"
+ ],
+ "SYNE": [
+  "08801621000186",
+  "Exploração de Imóveis"
+ ],
+ "TAEE": [
+  "07859971000130",
+  "Energia Elétrica"
+ ],
+ "TASA": [
+  "92781335000102",
+  "Armas e Munições"
+ ],
+ "TBCR": [
+  "09074183000164",
+  "Não Classificado"
+ ],
+ "TBSP": [
+  "02600854000134",
+  "Telecomunicações"
+ ],
+ "TCSA": [
+  "08065557000112",
+  "Incorporações"
+ ],
+ "TECG": [
+  "08100057000174",
+  "Máquinas e Equipamentos"
+ ],
+ "TECN": [
+  "09295063000197",
+  "Acessórios"
+ ],
+ "TELB": [
+  "00336701000104",
+  "Telecomunicações"
+ ],
+ "TEND": [
+  "71476527000135",
+  "Incorporações"
+ ],
+ "TEPA": [
+  "35764708000101",
+  "Computadores e Equipamentos"
+ ],
+ "TEPE": [
+  "10502676000137",
+  "Energia Elétrica"
+ ],
+ "TFCO": [
+  "59418806000147",
+  "Vestuário"
+ ],
+ "TFLE": [
+  "02286479000108",
+  "Não Classificado"
+ ],
+ "TGBP": [
+  "21748188000120",
+  "Energia Elétrica"
+ ],
+ "TGMA": [
+  "02351144000118",
+  "Transporte Rodoviário"
+ ],
+ "TIGR": [
+  "84684455000163",
+  "Não Classificados"
+ ],
+ "TIMS": [
+  "02421421000111",
+  "Telecomunicações"
+ ],
+ "TJMM": [
+  "21728083000100",
+  "Energia Elétrica"
+ ],
+ "TOKY": [
+  "31553627000101",
+  "Móveis"
+ ],
+ "TOTS": [
+  "53113791000122",
+  "Programas e Serviços"
+ ],
+ "TPIS": [
+  "03014553000191",
+  "Exploração de Rodovias"
+ ],
+ "TRGO": [
+  "24624490000165",
+  "Não Classificado"
+ ],
+ "TRIS": [
+  "08811643000127",
+  "Incorporações"
+ ],
+ "TSSA": [
+  "26609050000164",
+  "Securitizadoras de Recebíveis"
+ ],
+ "TTEN": [
+  "94813102000170",
+  "Agricultura"
+ ],
+ "TUBI": [
+  "26982634000180",
+  "Não Classificados"
+ ],
+ "TUPY": [
+  "84683374000300",
+  "Material Rodoviário"
+ ],
+ "TUTO": [
+  "17159229000176",
+  "Medicamentos e Outros Produtos"
+ ],
+ "TXRX": [
+  "82982075000180",
+  "Fios e Tecidos"
+ ],
+ "UCAS": [
+  "90441460000148",
+  "Móveis"
+ ],
+ "UGPA": [
+  "33256439000139",
+  "Exploração. Refino e Distribuição"
+ ],
+ "UNIP": [
+  "33958695000178",
+  "Químicos Diversos"
+ ],
+ "UNLC": [
+  "45736131000170",
+  "Automóveis e Motocicletas"
+ ],
+ "UQUF": [
+  "60665981000118",
+  "Medicamentos"
+ ],
+ "URBS": [
+  "10571175000102",
+  "Não Classificados"
+ ],
+ "USIM": [
+  "60894730000105",
+  "Siderurgia"
+ ],
+ "UTPS": [
+  "04739720000124",
+  "Não Classificado"
+ ],
+ "VACR": [
+  "47155252000153",
+  "Transporte Rodoviário"
+ ],
+ "VALE": [
+  "33592510000154",
+  "Minerais Metálicos"
+ ],
+ "VAMO": [
+  "23373000000132",
+  "Aluguel de carros"
+ ],
+ "VBBR": [
+  "34274233000102",
+  "Distribuição de Combustíveis"
+ ],
+ "VBRR": [
+  "44067725000172",
+  "Não Classificado"
+ ],
+ "VEBM": [
+  "01637895000132",
+  "Não Classificado"
+ ],
+ "VERO": [
+  "31748174000160",
+  "Não Classificados"
+ ],
+ "VIAC": [
+  "36763716000198",
+  "Não Classificado"
+ ],
+ "VITT": [
+  "45365558000109",
+  "Fertilizantes e Defensivos"
+ ],
+ "VIVA": [
+  "33839910000111",
+  "Acessórios"
+ ],
+ "VIVR": [
+  "67571414000141",
+  "Incorporações"
+ ],
+ "VIVT": [
+  "02558157000162",
+  "Telecomunicações"
+ ],
+ "VIXL": [
+  "32681371000172",
+  "Não Classificados"
+ ],
+ "VLID": [
+  "33113309000147",
+  "Serviços Diversos"
+ ],
+ "VLIM": [
+  "42276907000128",
+  "Exploração de Rodovias"
+ ],
+ "VLME": [
+  "41570356000148",
+  "Não Classificados"
+ ],
+ "VPLT": [
+  "28019100000189",
+  "Não Classificado"
+ ],
+ "VRDN": [
+  "10635691000153",
+  "Não Classificado"
+ ],
+ "VSPT": [
+  "00924429000175",
+  "Transporte Ferroviário"
+ ],
+ "VSTE": [
+  "49669856000143",
+  "Tecidos. Vestuário e Calçados"
+ ],
+ "VTEG": [
+  "02536066000126",
+  "Água e Saneamento"
+ ],
+ "VTRU": [
+  "20512706000140",
+  "Serviços Educacionais"
+ ],
+ "VULC": [
+  "50926955000142",
+  "Calçados"
+ ],
+ "VVEO": [
+  "12420164000157",
+  "Medicamentos e Outros Produtos"
+ ],
+ "WDCN": [
+  "05917486000140",
+  "Programas e Serviços"
+ ],
+ "WEGE": [
+  "84429695000111",
+  "Motores . Compressores e Outros"
+ ],
+ "WEST": [
+  "14776142000150",
+  "Móveis"
+ ],
+ "WHRL": [
+  "59105999000186",
+  "Eletrodomésticos"
+ ],
+ "WIZC": [
+  "42278473000103",
+  "Corretoras de Seguros e Resseguros"
+ ],
+ "WLMM": [
+  "33228024000151",
+  "Material de Transporte"
+ ],
+ "WNBR": [
+  "09813204000116",
+  "Não Classificados"
+ ],
+ "YDUQ": [
+  "08807432000110",
+  "Serviços Educacionais"
+ ],
+ "ZAMP": [
+  "13574594000196",
+  "Restaurante e Similares"
+ ]
+}
