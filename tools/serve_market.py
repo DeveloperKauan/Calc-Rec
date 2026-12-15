@@ -134,7 +134,7 @@ def make_handler(c,port):
     class Handler(BaseHTTPRequestHandler):
         timeout=10
         def allowed(self):
-            return len(self.headers.get_all('Host',[]))==1 and self.headers.get('Host') in (f'localhost:{port}',f'127.0.0.1:{port}')
+            return (not hasattr(self.headers,'get_all') or len(self.headers.get_all('Host',[]))==1) and self.headers.get('Host') in (f'localhost:{port}',f'127.0.0.1:{port}')
         def send_bytes(self,b,mime,status=200):
             self.send_response(status); self.send_header('Content-Type',mime); self.send_header('Content-Length',str(len(b)))
             self.send_header('Cache-Control','no-store'); self.send_header('X-Content-Type-Options','nosniff'); self.send_header('Referrer-Policy','no-referrer'); self.send_header('X-Frame-Options','DENY'); self.send_header('Cross-Origin-Resource-Policy','same-origin'); self.end_headers()
@@ -160,7 +160,7 @@ def make_handler(c,port):
             if parsed.path not in ('/api/refresh','/api/quote'): return self.js({'error':'Rota não encontrada'},404)
             origins=(f'http://localhost:{port}',f'http://127.0.0.1:{port}')
             if self.headers.get('Origin') not in origins or self.headers.get('X-DSL-Refresh')!='1': return self.js({'error':'Origem não autorizada'},403)
-            if 'Transfer-Encoding' in self.headers or len(self.headers.get_all('Content-Length',[]))>1 or self.headers.get('Content-Length','0')!='0': return self.js({'error':'Corpo não permitido'},400)
+            if 'Transfer-Encoding' in self.headers or (hasattr(self.headers,'get_all') and len(self.headers.get_all('Content-Length',[]))>1) or self.headers.get('Content-Length','0')!='0': return self.js({'error':'Corpo não permitido'},400)
             if parsed.path=='/api/quote':
                 try: params=parse_qs(parsed.query,strict_parsing=True,max_num_fields=2)
                 except ValueError: return self.js({'error':'Consulta inválida'},400)
